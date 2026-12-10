@@ -1,10 +1,10 @@
-# 🛡️ Insider Threat & Data Exfiltration Detection
+#  Insider Threat & Data Exfiltration Detection
 
 An end-to-end defensive cybersecurity machine learning system designed to detect anomalous insider behavior, lateral movement patterns, and unauthorized data exfiltration within enterprise file-access networks.
 
 ---
 
-## 📌 Project Objective
+##  Project Objective
 
 Enterprise data exfiltration and insider threats represent critical cybersecurity risks that evade traditional boundary defenses (firewalls, perimeter IDS/IPS) because perpetrators operate with legitimate authentication and granted privileges.
 
@@ -17,7 +17,7 @@ This project builds a multi-layered defensive intelligence pipeline that:
 
 ---
 
-## 🏗️ Planned Multi-Layer Architecture
+##  Planned Multi-Layer Architecture
 
 ```mermaid
 flowchart TD
@@ -49,7 +49,7 @@ flowchart TD
 
 ---
 
-## 📂 Repository Structure
+##  Repository Structure
 
 ```text
 insider-threat-detection/
@@ -78,7 +78,7 @@ insider-threat-detection/
 
 ---
 
-## 🚀 Getting Started (Phase 1 Setup)
+##  Getting Started (Phase 1 Setup)
 
 ### Prerequisites
 - Python 3.11 installed (or compatible Python 3.11+ environment)
@@ -180,7 +180,7 @@ pytest -v
 
 ---
 
-## 📊 Phase 3 Model Performance Comparison
+##  Phase 3 Model Performance Comparison
 
 Evaluated on the held-out chronological test partition (3,000 events, 110 true threats, 3.67% baseline prevalence):
 
@@ -226,7 +226,7 @@ Under asymmetric SOC cost assumptions (\$50 per false positive triage, \$150 per
 
 ---
 
-## 🧪 Synthetic Data & Ground Truth Disclaimer
+##  Synthetic Data & Ground Truth Disclaimer
 
 The synthetic access logs (`data/raw/access_logs.csv`) include an `is_anomaly` column representing synthetic ground truth.
 
@@ -237,7 +237,7 @@ In production cybersecurity environments, absolute ground-truth labels are rarel
 
 ---
 
-## 📅 Roadmap & Development Status
+##  Roadmap & Development Status
 
 | Phase | Milestone | Status |
 | :--- | :--- | :---: |
