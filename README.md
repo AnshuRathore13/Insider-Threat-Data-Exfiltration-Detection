@@ -170,9 +170,17 @@ Generate global and per-alert TreeSHAP attributions for both models, evaluate mu
 python -m src.evaluation.explain_and_cost_eval
 ```
 
-### 11. Run Full Automated Pytest Test Suite
+### 11. Launch Interactive SOC Investigation Dashboard (Phase 5)
 
-Execute the complete 49-test verification suite covering preprocessing, schema rules, past-only temporal constraints, cold-start resilience, graph metrics, model persistence, Precision@K, cost-sensitive thresholding, and TreeSHAP additivity:
+Start the Streamlit SOC analyst console for ranked alert triage, live TreeSHAP explainability, NetworkX user ego-graphs, and security cost simulation:
+
+```powershell
+streamlit run app/streamlit_app.py
+```
+
+### 12. Run Full Automated Pytest Test Suite
+
+Execute the complete 54-test verification suite covering preprocessing, schema rules, past-only temporal constraints, cold-start resilience, graph metrics, model persistence, Precision@K, cost-sensitive thresholding, TreeSHAP additivity, and the Streamlit dashboard:
 
 ```powershell
 pytest -v
@@ -245,4 +253,4 @@ In production cybersecurity environments, absolute ground-truth labels are rarel
 | **Phase 2** | Data cleaning, temporal & behavioral feature engineering, past-only NetworkX graph features | **Completed** |
 | **Phase 3** | Anomaly detection (Isolation Forest) & Supervised classification (XGBoost) | **Completed** |
 | **Phase 4** | Model explainability (SHAP) & Security cost evaluation (Precision@K) | **Completed** |
-| **Phase 5** | Streamlit SOC analyst investigation dashboard | *Next* |
+| **Phase 5** | Streamlit SOC analyst investigation dashboard | **Completed** |
