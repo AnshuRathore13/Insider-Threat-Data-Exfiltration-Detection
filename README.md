@@ -146,13 +146,56 @@ Engineer 40 high-dimensional features with zero future-data leakage and strict t
 python -m src.features.build_features --input data/processed/clean_access_logs.csv --features-out data/processed/features.csv --targets-out data/processed/targets.csv --plot-out reports/figures/feature_distributions.png
 ```
 
-### 8. Run Automated Pytest Test Suite
+### 8. Audit Chronological Dataset Split (Phase 3)
 
-Execute the complete 28-test verification suite covering preprocessing, schema rules, past-only temporal constraints, cold-start resilience, and graph metrics:
+Verify temporal ordering (70% train, 15% validation, 15% test) with zero future-data leakage:
+
+```powershell
+python -m src.data.split_data
+```
+
+### 9. Train & Evaluate Detection Models (Phase 3)
+
+Train unsupervised Isolation Forest (on normal events) and supervised XGBoost (with imbalance weighting), tune operational thresholds on validation data, and evaluate on held-out test events:
+
+```powershell
+python -m src.evaluation.evaluate_models
+```
+
+### 10. Run Full Automated Pytest Test Suite
+
+Execute the complete 38-test verification suite covering preprocessing, schema rules, past-only temporal constraints, cold-start resilience, graph metrics, model persistence, and Precision@K calculations:
 
 ```powershell
 pytest -v
 ```
+
+---
+
+## 📊 Phase 3 Model Performance Comparison
+
+Evaluated on the held-out chronological test partition (3,000 events, 110 true threats, 3.67% baseline prevalence):
+
+| Metric | Isolation Forest (Unsupervised) | XGBoost (Supervised GBDT) | Operational Meaning |
+| :--- | :---: | :---: | :--- |
+| **Learning Paradigm** | Semi-Supervised Novelty (Normal-only) | Supervised Gradient Boosted Trees | Baseline envelope vs. pattern recognition |
+| **Operational Threshold** | `0.53472` (Val F1 search) | `0.84000` (Val PR search) | Tuned strictly on validation partition |
+| **Accuracy** | 93.43% | **99.60%** | Overall correct rate |
+| **Balanced Accuracy** | 72.11% | **95.42%** | Average of sensitivity and specificity |
+| **Precision (Threats)** | 27.69% | **98.04%** | Threat alerts confirmed genuine (100 / 102) |
+| **Recall (Threats)** | 49.09% (54 / 110) | **90.91%** (100 / 110) | Percentage of actual attacks intercepted |
+| **F1-Score** | 0.3541 | **0.9434** | Harmonic balance of precision and recall |
+| **Specificity** | 95.12% | **99.93%** | Benign events correctly ignored |
+| **False Positive Rate** | 4.88% (141 FPs) | **0.07%** (2 FPs) | False alarms sent to security analysts |
+| **ROC-AUC** | 0.8540 | **0.9968** | Discrimination across all thresholds |
+| **PR-AUC (Avg Precision)** | 0.2415 | **0.9757** | Key imbalanced metric (Random = 0.0367) |
+| **Precision@1% (Top 30)** | 36.67% (11 / 30) | **100.0%** (30 / 30) | Quality of top 30 alerts investigated |
+| **Lift@1% over Random** | **10.0x** | **27.3x** | Efficiency multiplier for Tier-1 SOC analysts |
+| **Precision@5% (Top 150)** | 30.00% (45 / 150) | **70.67%** (106 / 150) | Quality of top 150 alerts investigated |
+| **True Positives (TP)** | 54 | **100** | Successfully intercepted threat events |
+| **False Positives (FP)** | 141 | **2** | False alarms requiring manual review |
+| **True Negatives (TN)** | 2,749 | **2,888** | Legitimate actions approved silently |
+| **False Negatives (FN)** | 56 | **10** | Undetected threats (breaches) |
 
 ---
 
@@ -173,6 +216,6 @@ In production cybersecurity environments, absolute ground-truth labels are rarel
 | :--- | :--- | :---: |
 | **Phase 1** | Repository foundation, reproducible data generator, schema validation, Pytest suite | **Completed** |
 | **Phase 2** | Data cleaning, temporal & behavioral feature engineering, past-only NetworkX graph features | **Completed** |
-| **Phase 3** | Anomaly detection (Isolation Forest) & Supervised classification (XGBoost) | *Next* |
-| **Phase 4** | Model explainability (SHAP) & Security cost evaluation (Precision@K) | *Upcoming* |
+| **Phase 3** | Anomaly detection (Isolation Forest) & Supervised classification (XGBoost) | **Completed** |
+| **Phase 4** | Model explainability (SHAP) & Security cost evaluation (Precision@K) | *Next* |
 | **Phase 5** | Streamlit SOC analyst investigation dashboard | *Upcoming* |
