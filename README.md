@@ -162,9 +162,17 @@ Train unsupervised Isolation Forest (on normal events) and supervised XGBoost (w
 python -m src.evaluation.evaluate_models
 ```
 
-### 10. Run Full Automated Pytest Test Suite
+### 10. Explainability & Cost-Sensitive Security Evaluation (Phase 4)
 
-Execute the complete 38-test verification suite covering preprocessing, schema rules, past-only temporal constraints, cold-start resilience, graph metrics, model persistence, and Precision@K calculations:
+Generate global and per-alert TreeSHAP attributions for both models, evaluate multi-budget Precision@K / Recall@K triage curves, and compare F1-optimal vs. cost-optimal thresholds under asymmetric breach economics:
+
+```powershell
+python -m src.evaluation.explain_and_cost_eval
+```
+
+### 11. Run Full Automated Pytest Test Suite
+
+Execute the complete 49-test verification suite covering preprocessing, schema rules, past-only temporal constraints, cold-start resilience, graph metrics, model persistence, Precision@K, cost-sensitive thresholding, and TreeSHAP additivity:
 
 ```powershell
 pytest -v
@@ -199,6 +207,25 @@ Evaluated on the held-out chronological test partition (3,000 events, 110 true t
 
 ---
 
+## 🔍 Phase 4 SHAP Explainability & Security Cost Evaluation
+
+Under asymmetric SOC cost assumptions (\$50 per false positive triage, \$150 per true incident response, \$15,000 per undetected breach), tuning decision thresholds strictly on validation data for minimum security cost yields:
+
+| Policy / Model | Val-Tuned Threshold | TP | FP | FN | Total Security Cost | Net Savings vs. No Detection |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **No-Detection Baseline** | — | 0 | 0 | 110 | \$1,650,000 | \$0 |
+| **Isolation Forest (F1-Tuned)** | `0.53472` | 54 | 141 | 56 | \$855,150 | \$794,850 (48.2%) |
+| **XGBoost (F1-Tuned)** | `0.84000` | 100 | 2 | 10 | \$165,100 | \$1,484,900 (90.0%) |
+| **Isolation Forest (Cost-Tuned)** | `0.46531` | 110 | 2,426 | 0 | \$137,800 | \$1,512,200 (91.6%) |
+| **Dual-Layer Ensemble (Cost-Tuned)** | `0.13756` | 108 | 338 | 2 | \$63,100 | \$1,586,900 (96.2%) |
+| **XGBoost (Cost-Tuned)** | `0.05905` | 109 | 344 | 1 | **\$48,550** | **\$1,601,450 (97.1%)** |
+
+- **TreeSHAP Verification**: Exact additivity verified on held-out test events (`2.44e-06` max error on XGBoost log-odds margins; `3.33e-16` max error on Isolation Forest path-length score reconstruction).
+- **Top Global XGBoost Threat Drivers**: `log_bytes_transferred` (36.1% mean $|SHAP|$ share), `user_bytes_deviation` (7.6%), `dest_local_storage` (6.2%), `action_write` (5.7%), `action_preview` (5.7%), `hour_of_day` (4.3%), `is_sensitive_file` (3.9%), and `graph_user_degree` (3.4%).
+- **Exported Phase 4 Artifacts**: [`reports/phase4_report.json`](reports/phase4_report.json), [`reports/top_alerts_explanations.json`](reports/top_alerts_explanations.json), and SHAP/cost visualizations in `reports/figures/`.
+
+---
+
 ## 🧪 Synthetic Data & Ground Truth Disclaimer
 
 The synthetic access logs (`data/raw/access_logs.csv`) include an `is_anomaly` column representing synthetic ground truth.
@@ -217,5 +244,5 @@ In production cybersecurity environments, absolute ground-truth labels are rarel
 | **Phase 1** | Repository foundation, reproducible data generator, schema validation, Pytest suite | **Completed** |
 | **Phase 2** | Data cleaning, temporal & behavioral feature engineering, past-only NetworkX graph features | **Completed** |
 | **Phase 3** | Anomaly detection (Isolation Forest) & Supervised classification (XGBoost) | **Completed** |
-| **Phase 4** | Model explainability (SHAP) & Security cost evaluation (Precision@K) | *Next* |
-| **Phase 5** | Streamlit SOC analyst investigation dashboard | *Upcoming* |
+| **Phase 4** | Model explainability (SHAP) & Security cost evaluation (Precision@K) | **Completed** |
+| **Phase 5** | Streamlit SOC analyst investigation dashboard | *Next* |
