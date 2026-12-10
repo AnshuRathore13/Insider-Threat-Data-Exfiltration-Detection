@@ -1,0 +1,21 @@
+{
+  "initial_rows": 20000,
+  "final_rows": 20000,
+  "retained_percentage": 100.0,
+  "dropped_missing_values_count": 0,
+  "dropped_duplicates_count": 0,
+  "dropped_duplicates_event_ids": [],
+  "dropped_invalid_timestamps_count": 0,
+  "dropped_negative_bytes_count": 0,
+  "dropped_invalid_labels_count": 0,
+  "categorical_normalization": {
+    "departments": 7,
+    "actions": 6,
+    "destination_types": 6
+  },
+  "timestamp_bounds": {
+    "start": "2026-01-05 02:31:33",
+    "end": "2026-03-05 21:59:23"
+  },
+  "audit_decisions": []
+}
