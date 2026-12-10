@@ -1,0 +1,1992 @@
+{
+  "xgboost_top20_alerts": [
+    {
+      "rank": 1,
+      "row_index": 699,
+      "score": 0.998988687992096,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 16.062797400059676,
+          "shap_value": 3.707864761352539,
+          "abs_shap": 3.707864761352539,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 2.0,
+          "shap_value": 1.5883536338806152,
+          "abs_shap": 1.5883536338806152,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0507966636783897,
+          "shap_value": 0.48581042885780334,
+          "abs_shap": 0.48581042885780334,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_unusual_hour_ratio",
+          "description": "User historical off-hours access ratio",
+          "feature_value": 0.1633986928104575,
+          "shap_value": 0.29579615592956543,
+          "abs_shap": 0.29579615592956543,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.1672201156616211,
+          "abs_shap": 0.1672201156616211,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=16.1) -> elevated risk (+3.708)",
+        "Hour of day (0-23) (hour_of_day=2) -> elevated risk (+1.588)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.0508) -> elevated risk (+0.486)",
+        "User historical off-hours access ratio (user_unusual_hour_ratio=0.163) -> elevated risk (+0.296)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.167)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00017700",
+      "user_id": "USR-0047",
+      "timestamp": "2026-02-27 02:39:09",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 2,
+      "row_index": 2357,
+      "score": 0.9988464117050171,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.61453963164919,
+          "shap_value": 3.991215467453003,
+          "abs_shap": 3.991215467453003,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 3.0,
+          "shap_value": 1.5611850023269653,
+          "abs_shap": 1.5611850023269653,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0187882854273219,
+          "shap_value": 0.6231560707092285,
+          "abs_shap": 0.6231560707092285,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_unusual_hour_ratio",
+          "description": "User historical off-hours access ratio",
+          "feature_value": 0.1635802469135802,
+          "shap_value": 0.3063215911388397,
+          "abs_shap": 0.3063215911388397,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_cloud_drive",
+          "description": "Destination: corporate cloud drive",
+          "feature_value": 1.0,
+          "shap_value": -0.21491242945194244,
+          "abs_shap": 0.21491242945194244,
+          "direction": "reduces_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.6) -> elevated risk (+3.991)",
+        "Hour of day (0-23) (hour_of_day=3) -> elevated risk (+1.561)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.0188) -> elevated risk (+0.623)",
+        "User historical off-hours access ratio (user_unusual_hour_ratio=0.164) -> elevated risk (+0.306)",
+        "Destination: corporate cloud drive (dest_cloud_drive=1) -> lowered risk (-0.215)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019358",
+      "user_id": "USR-0059",
+      "timestamp": "2026-03-04 03:22:42",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 3,
+      "row_index": 2355,
+      "score": 0.9985873699188232,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 16.71297653670819,
+          "shap_value": 3.8041560649871826,
+          "abs_shap": 3.8041560649871826,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 2.0,
+          "shap_value": 1.5172194242477417,
+          "abs_shap": 1.5172194242477417,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0121323837219361,
+          "shap_value": 0.41133809089660645,
+          "abs_shap": 0.41133809089660645,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_prior_mean_bytes",
+          "description": "User historical average transfer size",
+          "feature_value": 439844.5,
+          "shap_value": 0.18008697032928467,
+          "abs_shap": 0.18008697032928467,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 103.0,
+          "shap_value": 0.1153554767370224,
+          "abs_shap": 0.1153554767370224,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=16.7) -> elevated risk (+3.804)",
+        "Hour of day (0-23) (hour_of_day=2) -> elevated risk (+1.517)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.0121) -> elevated risk (+0.411)",
+        "User historical average transfer size (user_prior_mean_bytes=4.4e+05) -> elevated risk (+0.180)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=103) -> elevated risk (+0.115)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019356",
+      "user_id": "USR-0012",
+      "timestamp": "2026-03-04 02:32:43",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 4,
+      "row_index": 1877,
+      "score": 0.998569130897522,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 20.989410794808236,
+          "shap_value": 4.785268783569336,
+          "abs_shap": 4.785268783569336,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 2.8688231923475587,
+          "shap_value": 0.8459676504135132,
+          "abs_shap": 0.8459676504135132,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_prior_mean_bytes",
+          "description": "User historical average transfer size",
+          "feature_value": 596281.7954545454,
+          "shap_value": 0.20405112206935883,
+          "abs_shap": 0.20405112206935883,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 14.0,
+          "shap_value": -0.17627328634262085,
+          "abs_shap": 0.17627328634262085,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.1701732724905014,
+          "abs_shap": 0.1701732724905014,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=21) -> elevated risk (+4.785)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=2.87) -> elevated risk (+0.846)",
+        "User historical average transfer size (user_prior_mean_bytes=5.96e+05) -> elevated risk (+0.204)",
+        "Hour of day (0-23) (hour_of_day=14) -> lowered risk (-0.176)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.170)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018878",
+      "user_id": "USR-0016",
+      "timestamp": "2026-03-02 14:00:37",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 5,
+      "row_index": 357,
+      "score": 0.9985119700431824,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.300212647655144,
+          "shap_value": 3.5384628772735596,
+          "abs_shap": 3.5384628772735596,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 4.0,
+          "shap_value": 1.2916749715805054,
+          "abs_shap": 1.2916749715805054,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.1088676599830359,
+          "shap_value": 0.5206143260002136,
+          "abs_shap": 0.5206143260002136,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 1.0,
+          "shap_value": 0.3783143162727356,
+          "abs_shap": 0.3783143162727356,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_prior_mean_bytes",
+          "description": "User historical average transfer size",
+          "feature_value": 535396.5625,
+          "shap_value": 0.159812331199646,
+          "abs_shap": 0.159812331199646,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.3) -> elevated risk (+3.538)",
+        "Hour of day (0-23) (hour_of_day=4) -> elevated risk (+1.292)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.109) -> elevated risk (+0.521)",
+        "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.378)",
+        "User historical average transfer size (user_prior_mean_bytes=5.35e+05) -> elevated risk (+0.160)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00017358",
+      "user_id": "USR-0055",
+      "timestamp": "2026-02-26 04:54:47",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 6,
+      "row_index": 1701,
+      "score": 0.9985119700431824,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 16.666437324225285,
+          "shap_value": 3.7959511280059814,
+          "abs_shap": 3.7959511280059814,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 2.0,
+          "shap_value": 1.5776467323303223,
+          "abs_shap": 1.5776467323303223,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": -0.0142138445502758,
+          "shap_value": 0.4411504566669464,
+          "abs_shap": 0.4411504566669464,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_prior_mean_bytes",
+          "description": "User historical average transfer size",
+          "feature_value": 177885.94285714286,
+          "shap_value": 0.17862962186336517,
+          "abs_shap": 0.17862962186336517,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 87.0,
+          "shap_value": 0.12791046500205994,
+          "abs_shap": 0.12791046500205994,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=16.7) -> elevated risk (+3.796)",
+        "Hour of day (0-23) (hour_of_day=2) -> elevated risk (+1.578)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.0142) -> elevated risk (+0.441)",
+        "User historical average transfer size (user_prior_mean_bytes=1.78e+05) -> elevated risk (+0.179)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=87) -> elevated risk (+0.128)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018702",
+      "user_id": "USR-0042",
+      "timestamp": "2026-03-02 02:04:57",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 7,
+      "row_index": 2204,
+      "score": 0.9985100626945496,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 21.89543872543972,
+          "shap_value": 4.430848598480225,
+          "abs_shap": 4.430848598480225,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 10.0,
+          "shap_value": 1.083646297454834,
+          "abs_shap": 1.083646297454834,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.23433849215507507,
+          "abs_shap": 0.23433849215507507,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_personal_cloud",
+          "description": "Destination: unauthorized personal cloud",
+          "feature_value": 1.0,
+          "shap_value": 0.17598572373390198,
+          "abs_shap": 0.17598572373390198,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 13.0,
+          "shap_value": -0.1747916042804718,
+          "abs_shap": 0.1747916042804718,
+          "direction": "reduces_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=21.9) -> elevated risk (+4.431)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=10) -> elevated risk (+1.084)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.234)",
+        "Destination: unauthorized personal cloud (dest_personal_cloud=1) -> elevated risk (+0.176)",
+        "Hour of day (0-23) (hour_of_day=13) -> lowered risk (-0.175)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019205",
+      "user_id": "USR-0028",
+      "timestamp": "2026-03-03 13:38:05",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 8,
+      "row_index": 1684,
+      "score": 0.99845290184021,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 21.96368344351289,
+          "shap_value": 4.753091812133789,
+          "abs_shap": 4.753091812133789,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 10.0,
+          "shap_value": 1.034070611000061,
+          "abs_shap": 1.034070611000061,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 20.0,
+          "shap_value": -0.24913650751113892,
+          "abs_shap": 0.24913650751113892,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.2187470644712448,
+          "abs_shap": 0.2187470644712448,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_personal_cloud",
+          "description": "Destination: unauthorized personal cloud",
+          "feature_value": 1.0,
+          "shap_value": 0.17598572373390198,
+          "abs_shap": 0.17598572373390198,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=22) -> elevated risk (+4.753)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=10) -> elevated risk (+1.034)",
+        "Hour of day (0-23) (hour_of_day=20) -> lowered risk (-0.249)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.219)",
+        "Destination: unauthorized personal cloud (dest_personal_cloud=1) -> elevated risk (+0.176)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018685",
+      "user_id": "USR-0034",
+      "timestamp": "2026-03-01 20:14:40",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 9,
+      "row_index": 698,
+      "score": 0.9984215497970581,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.13523693186222,
+          "shap_value": 3.739327907562256,
+          "abs_shap": 3.739327907562256,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 2.0,
+          "shap_value": 1.5526654720306396,
+          "abs_shap": 1.5526654720306396,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0822270534058257,
+          "shap_value": 0.40351322293281555,
+          "abs_shap": 0.40351322293281555,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.16713692247867584,
+          "abs_shap": 0.16713692247867584,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 81.0,
+          "shap_value": 0.1520690619945526,
+          "abs_shap": 0.1520690619945526,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.1) -> elevated risk (+3.739)",
+        "Hour of day (0-23) (hour_of_day=2) -> elevated risk (+1.553)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.0822) -> elevated risk (+0.404)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.167)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=81) -> elevated risk (+0.152)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00017699",
+      "user_id": "USR-0055",
+      "timestamp": "2026-02-27 02:36:44",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 10,
+      "row_index": 1030,
+      "score": 0.9984080195426941,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.362068816356174,
+          "shap_value": 3.7998478412628174,
+          "abs_shap": 3.7998478412628174,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 3.0,
+          "shap_value": 1.5510804653167725,
+          "abs_shap": 1.5510804653167725,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0149689856795247,
+          "shap_value": 0.23860731720924377,
+          "abs_shap": 0.23860731720924377,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.17424745857715607,
+          "abs_shap": 0.17424745857715607,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_prior_event_count",
+          "description": "User prior historical event count",
+          "feature_value": 308.0,
+          "shap_value": 0.16728638112545013,
+          "abs_shap": 0.16728638112545013,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.4) -> elevated risk (+3.800)",
+        "Hour of day (0-23) (hour_of_day=3) -> elevated risk (+1.551)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.015) -> elevated risk (+0.239)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.174)",
+        "User prior historical event count (user_prior_event_count=308) -> elevated risk (+0.167)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018031",
+      "user_id": "USR-0057",
+      "timestamp": "2026-02-28 03:54:38",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 11,
+      "row_index": 2913,
+      "score": 0.9984006285667419,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 21.83982376179563,
+          "shap_value": 4.603643417358398,
+          "abs_shap": 4.603643417358398,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 7.640644400868978,
+          "shap_value": 0.9474524855613708,
+          "abs_shap": 0.9474524855613708,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.21915759146213531,
+          "abs_shap": 0.21915759146213531,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 16.0,
+          "shap_value": -0.1924058198928833,
+          "abs_shap": 0.1924058198928833,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "dest_personal_cloud",
+          "description": "Destination: unauthorized personal cloud",
+          "feature_value": 1.0,
+          "shap_value": 0.16974997520446777,
+          "abs_shap": 0.16974997520446777,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=21.8) -> elevated risk (+4.604)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=7.64) -> elevated risk (+0.947)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.219)",
+        "Hour of day (0-23) (hour_of_day=16) -> lowered risk (-0.192)",
+        "Destination: unauthorized personal cloud (dest_personal_cloud=1) -> elevated risk (+0.170)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019914",
+      "user_id": "USR-0017",
+      "timestamp": "2026-03-05 16:18:28",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 12,
+      "row_index": 2352,
+      "score": 0.9983959794044495,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 16.851788099753332,
+          "shap_value": 3.827436923980713,
+          "abs_shap": 3.827436923980713,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 2.0,
+          "shap_value": 1.6032719612121582,
+          "abs_shap": 1.6032719612121582,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": -0.0086857336477422,
+          "shap_value": 0.3522428572177887,
+          "abs_shap": 0.3522428572177887,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_unusual_hour_ratio",
+          "description": "User historical off-hours access ratio",
+          "feature_value": 0.1741741741741741,
+          "shap_value": -0.19168752431869507,
+          "abs_shap": 0.19168752431869507,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 88.0,
+          "shap_value": 0.14848196506500244,
+          "abs_shap": 0.14848196506500244,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=16.9) -> elevated risk (+3.827)",
+        "Hour of day (0-23) (hour_of_day=2) -> elevated risk (+1.603)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.00869) -> elevated risk (+0.352)",
+        "User historical off-hours access ratio (user_unusual_hour_ratio=0.174) -> lowered risk (-0.192)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=88) -> elevated risk (+0.148)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019353",
+      "user_id": "USR-0045",
+      "timestamp": "2026-03-04 02:25:16",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 13,
+      "row_index": 2201,
+      "score": 0.998376727104187,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 20.77633072004358,
+          "shap_value": 4.8871355056762695,
+          "abs_shap": 4.8871355056762695,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 3.092851775434132,
+          "shap_value": 0.8622887134552002,
+          "abs_shap": 0.8622887134552002,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_unusual_hour_ratio",
+          "description": "User historical off-hours access ratio",
+          "feature_value": 0.170807453416149,
+          "shap_value": -0.2829188108444214,
+          "abs_shap": 0.2829188108444214,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "user_prior_mean_bytes",
+          "description": "User historical average transfer size",
+          "feature_value": 211062.5128205128,
+          "shap_value": 0.215012326836586,
+          "abs_shap": 0.215012326836586,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.20739220082759857,
+          "abs_shap": 0.20739220082759857,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=20.8) -> elevated risk (+4.887)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=3.09) -> elevated risk (+0.862)",
+        "User historical off-hours access ratio (user_unusual_hour_ratio=0.171) -> lowered risk (-0.283)",
+        "User historical average transfer size (user_prior_mean_bytes=2.11e+05) -> elevated risk (+0.215)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.207)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019202",
+      "user_id": "USR-0039",
+      "timestamp": "2026-03-03 13:34:16",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 14,
+      "row_index": 2804,
+      "score": 0.9983649849891663,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.15217407625579,
+          "shap_value": 5.087496757507324,
+          "abs_shap": 5.087496757507324,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0389498454079181,
+          "shap_value": 0.7052257657051086,
+          "abs_shap": 0.7052257657051086,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.2142803817987442,
+          "abs_shap": 0.2142803817987442,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 12.0,
+          "shap_value": -0.1584680676460266,
+          "abs_shap": 0.1584680676460266,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 0.0,
+          "shap_value": -0.15598632395267487,
+          "abs_shap": 0.15598632395267487,
+          "direction": "reduces_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.2) -> elevated risk (+5.087)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.0389) -> elevated risk (+0.705)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.214)",
+        "Hour of day (0-23) (hour_of_day=12) -> lowered risk (-0.158)",
+        "Destination: local workstation storage (dest_local_storage=0) -> lowered risk (-0.156)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019805",
+      "user_id": "USR-0041",
+      "timestamp": "2026-03-05 12:44:29",
+      "anomaly_scenario": "prohibited_destination"
+    },
+    {
+      "rank": 15,
+      "row_index": 1702,
+      "score": 0.9983423948287964,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.723101516365748,
+          "shap_value": 3.7633254528045654,
+          "abs_shap": 3.7633254528045654,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 2.0,
+          "shap_value": 1.6018016338348389,
+          "abs_shap": 1.6018016338348389,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0187535757011049,
+          "shap_value": 0.4351533353328705,
+          "abs_shap": 0.4351533353328705,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.16758280992507935,
+          "abs_shap": 0.16758280992507935,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 86.0,
+          "shap_value": 0.137429341673851,
+          "abs_shap": 0.137429341673851,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.7) -> elevated risk (+3.763)",
+        "Hour of day (0-23) (hour_of_day=2) -> elevated risk (+1.602)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.0188) -> elevated risk (+0.435)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.168)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=86) -> elevated risk (+0.137)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018703",
+      "user_id": "USR-0018",
+      "timestamp": "2026-03-02 02:58:25",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 16,
+      "row_index": 215,
+      "score": 0.998325526714325,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 22.02702125870975,
+          "shap_value": 4.976001262664795,
+          "abs_shap": 4.976001262664795,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 10.0,
+          "shap_value": 1.1949775218963623,
+          "abs_shap": 1.1949775218963623,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.2842172086238861,
+          "abs_shap": 0.2842172086238861,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_cloud_drive",
+          "description": "Destination: corporate cloud drive",
+          "feature_value": 1.0,
+          "shap_value": -0.22171424329280853,
+          "abs_shap": 0.22171424329280853,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 14.0,
+          "shap_value": -0.16834835708141327,
+          "abs_shap": 0.16834835708141327,
+          "direction": "reduces_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=22) -> elevated risk (+4.976)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=10) -> elevated risk (+1.195)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.284)",
+        "Destination: corporate cloud drive (dest_cloud_drive=1) -> lowered risk (-0.222)",
+        "Hour of day (0-23) (hour_of_day=14) -> lowered risk (-0.168)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00017216",
+      "user_id": "USR-0051",
+      "timestamp": "2026-02-25 14:29:37",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 17,
+      "row_index": 1032,
+      "score": 0.9983065128326416,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 16.615216998627258,
+          "shap_value": 4.043460369110107,
+          "abs_shap": 4.043460369110107,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 4.0,
+          "shap_value": 1.4869847297668457,
+          "abs_shap": 1.4869847297668457,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": -0.040141351287277,
+          "shap_value": 0.37536755204200745,
+          "abs_shap": 0.37536755204200745,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_unusual_hour_ratio",
+          "description": "User historical off-hours access ratio",
+          "feature_value": 0.1690140845070422,
+          "shap_value": -0.21271078288555145,
+          "abs_shap": 0.21271078288555145,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.16713692247867584,
+          "abs_shap": 0.16713692247867584,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=16.6) -> elevated risk (+4.043)",
+        "Hour of day (0-23) (hour_of_day=4) -> elevated risk (+1.487)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.0401) -> elevated risk (+0.375)",
+        "User historical off-hours access ratio (user_unusual_hour_ratio=0.169) -> lowered risk (-0.213)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.167)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018033",
+      "user_id": "USR-0046",
+      "timestamp": "2026-02-28 04:56:58",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 18,
+      "row_index": 353,
+      "score": 0.9983060359954834,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.446011041897627,
+          "shap_value": 3.872614860534668,
+          "abs_shap": 3.872614860534668,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 3.0,
+          "shap_value": 1.5670348405838013,
+          "abs_shap": 1.5670348405838013,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": -0.0183224939766078,
+          "shap_value": 0.42909130454063416,
+          "abs_shap": 0.42909130454063416,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.16162264347076416,
+          "abs_shap": 0.16162264347076416,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 0.0,
+          "shap_value": -0.1383328139781952,
+          "abs_shap": 0.1383328139781952,
+          "direction": "reduces_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.4) -> elevated risk (+3.873)",
+        "Hour of day (0-23) (hour_of_day=3) -> elevated risk (+1.567)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.0183) -> elevated risk (+0.429)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.162)",
+        "Destination: local workstation storage (dest_local_storage=0) -> lowered risk (-0.138)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00017354",
+      "user_id": "USR-0018",
+      "timestamp": "2026-02-26 03:27:32",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 19,
+      "row_index": 1375,
+      "score": 0.9982863068580627,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.323160299005906,
+          "shap_value": 3.671215295791626,
+          "abs_shap": 3.671215295791626,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 1.0,
+          "shap_value": 1.393573522567749,
+          "abs_shap": 1.393573522567749,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": -0.0480175647148018,
+          "shap_value": 0.48211321234703064,
+          "abs_shap": 0.48211321234703064,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 1.0,
+          "shap_value": 0.3519468307495117,
+          "abs_shap": 0.3519468307495117,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.1552777886390686,
+          "abs_shap": 0.1552777886390686,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.3) -> elevated risk (+3.671)",
+        "Hour of day (0-23) (hour_of_day=1) -> elevated risk (+1.394)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.048) -> elevated risk (+0.482)",
+        "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.352)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.155)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018376",
+      "user_id": "USR-0001",
+      "timestamp": "2026-03-01 01:30:42",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 20,
+      "row_index": 2354,
+      "score": 0.998273491859436,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "log_bytes_transferred",
+          "description": "Log-scaled transfer volume ln(1 + bytes)",
+          "feature_value": 17.149442076002543,
+          "shap_value": 4.018548011779785,
+          "abs_shap": 4.018548011779785,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "hour_of_day",
+          "description": "Hour of day (0-23)",
+          "feature_value": 2.0,
+          "shap_value": 1.6323751211166382,
+          "abs_shap": 1.6323751211166382,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 0.0285543960519844,
+          "shap_value": 0.4720227122306824,
+          "abs_shap": 0.4720227122306824,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_unusual_hour_ratio",
+          "description": "User historical off-hours access ratio",
+          "feature_value": 0.1726027397260274,
+          "shap_value": -0.18911047279834747,
+          "abs_shap": 0.18911047279834747,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "is_sensitive_file",
+          "description": "Target asset classified sensitive/confidential",
+          "feature_value": 1.0,
+          "shap_value": 0.1802796870470047,
+          "abs_shap": 0.1802796870470047,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=17.1) -> elevated risk (+4.019)",
+        "Hour of day (0-23) (hour_of_day=2) -> elevated risk (+1.632)",
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=0.0286) -> elevated risk (+0.472)",
+        "User historical off-hours access ratio (user_unusual_hour_ratio=0.173) -> lowered risk (-0.189)",
+        "Target asset classified sensitive/confidential (is_sensitive_file=1) -> elevated risk (+0.180)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019355",
+      "user_id": "USR-0032",
+      "timestamp": "2026-03-04 02:30:43",
+      "anomaly_scenario": "after_hours_access"
+    }
+  ],
+  "isolation_forest_top10_alerts": [
+    {
+      "rank": 1,
+      "row_index": 2325,
+      "score": 0.6029421849685369,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 4.955885477102261,
+          "shap_value": 0.07762205388147683,
+          "abs_shap": 0.07762205388147683,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_prior_total_bytes",
+          "description": "User prior cumulative bytes transferred",
+          "feature_value": 10151534468.0,
+          "shap_value": 0.06261838601420482,
+          "abs_shap": 0.06261838601420482,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_usb_drive",
+          "description": "Destination: removable USB drive",
+          "feature_value": 1.0,
+          "shap_value": 0.05080693925664085,
+          "abs_shap": 0.05080693925664085,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_after_hours",
+          "description": "After-hours activity flag (outside 08:00-18:00)",
+          "feature_value": 1.0,
+          "shap_value": 0.049459605954388426,
+          "abs_shap": 0.049459605954388426,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "user_prior_mean_bytes",
+          "description": "User historical average transfer size",
+          "feature_value": 241703201.6190476,
+          "shap_value": 0.04100604525275188,
+          "abs_shap": 0.04100604525275188,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=4.96) -> elevated risk (+0.078)",
+        "User prior cumulative bytes transferred (user_prior_total_bytes=1.02e+10) -> elevated risk (+0.063)",
+        "Destination: removable USB drive (dest_usb_drive=1) -> elevated risk (+0.051)",
+        "After-hours activity flag (outside 08:00-18:00) (is_after_hours=1) -> elevated risk (+0.049)",
+        "User historical average transfer size (user_prior_mean_bytes=2.42e+08) -> elevated risk (+0.041)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019326",
+      "user_id": "USR-0051",
+      "timestamp": "2026-03-03 18:47:03",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 2,
+      "row_index": 2991,
+      "score": 0.5960636767369741,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.057709939803347744,
+          "abs_shap": 0.057709939803347744,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_after_hours",
+          "description": "After-hours activity flag (outside 08:00-18:00)",
+          "feature_value": 1.0,
+          "shap_value": 0.054442792333254504,
+          "abs_shap": 0.054442792333254504,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 134.0,
+          "shap_value": 0.04957082988346145,
+          "abs_shap": 0.04957082988346145,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree_centrality",
+          "description": "Graph: normalized user degree centrality",
+          "feature_value": 0.4466666666666666,
+          "shap_value": 0.035384939837644604,
+          "abs_shap": 0.035384939837644604,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "action_download",
+          "description": "Action type: file download",
+          "feature_value": 1.0,
+          "shap_value": 0.03527273119406362,
+          "abs_shap": 0.03527273119406362,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.058)",
+        "After-hours activity flag (outside 08:00-18:00) (is_after_hours=1) -> elevated risk (+0.054)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=134) -> elevated risk (+0.050)",
+        "Graph: normalized user degree centrality (graph_user_degree_centrality=0.447) -> elevated risk (+0.035)",
+        "Action type: file download (action_download=1) -> elevated risk (+0.035)"
+      ],
+      "actual_is_anomaly": 0,
+      "event_id": "EVT-00019992",
+      "user_id": "USR-0028",
+      "timestamp": "2026-03-05 21:18:10",
+      "anomaly_scenario": "benign"
+    },
+    {
+      "rank": 3,
+      "row_index": 2016,
+      "score": 0.5954485793126508,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.06204587820099492,
+          "abs_shap": 0.06204587820099492,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 1.0,
+          "shap_value": 0.0584044423745773,
+          "abs_shap": 0.0584044423745773,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 132.0,
+          "shap_value": 0.05711495839517173,
+          "abs_shap": 0.05711495839517173,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "action_read",
+          "description": "Action type: file read",
+          "feature_value": 1.0,
+          "shap_value": 0.04660511691545424,
+          "abs_shap": 0.04660511691545424,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_after_hours",
+          "description": "After-hours activity flag (outside 08:00-18:00)",
+          "feature_value": 1.0,
+          "shap_value": 0.04341014957259402,
+          "abs_shap": 0.04341014957259402,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.062)",
+        "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.058)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=132) -> elevated risk (+0.057)",
+        "Action type: file read (action_read=1) -> elevated risk (+0.047)",
+        "After-hours activity flag (outside 08:00-18:00) (is_after_hours=1) -> elevated risk (+0.043)"
+      ],
+      "actual_is_anomaly": 0,
+      "event_id": "EVT-00019017",
+      "user_id": "USR-0028",
+      "timestamp": "2026-03-02 20:43:17",
+      "anomaly_scenario": "benign"
+    },
+    {
+      "rank": 4,
+      "row_index": 1281,
+      "score": 0.5913271932634535,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.0662068651808704,
+          "abs_shap": 0.0662068651808704,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 132.0,
+          "shap_value": 0.06295601341520043,
+          "abs_shap": 0.06295601341520043,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 1.0,
+          "shap_value": 0.05975799357366912,
+          "abs_shap": 0.05975799357366912,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "action_read",
+          "description": "Action type: file read",
+          "feature_value": 1.0,
+          "shap_value": 0.05292929807750627,
+          "abs_shap": 0.05292929807750627,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree_centrality",
+          "description": "Graph: normalized user degree centrality",
+          "feature_value": 0.44,
+          "shap_value": 0.03514916594292764,
+          "abs_shap": 0.03514916594292764,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.066)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=132) -> elevated risk (+0.063)",
+        "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.060)",
+        "Action type: file read (action_read=1) -> elevated risk (+0.053)",
+        "Graph: normalized user degree centrality (graph_user_degree_centrality=0.44) -> elevated risk (+0.035)"
+      ],
+      "actual_is_anomaly": 0,
+      "event_id": "EVT-00018282",
+      "user_id": "USR-0028",
+      "timestamp": "2026-02-28 16:07:23",
+      "anomaly_scenario": "benign"
+    },
+    {
+      "rank": 5,
+      "row_index": 1700,
+      "score": 0.5909523618483186,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.0602556396733471,
+          "abs_shap": 0.0602556396733471,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "action_read",
+          "description": "Action type: file read",
+          "feature_value": 1.0,
+          "shap_value": 0.05380405106925486,
+          "abs_shap": 0.05380405106925486,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_after_hours",
+          "description": "After-hours activity flag (outside 08:00-18:00)",
+          "feature_value": 1.0,
+          "shap_value": 0.05374818962294211,
+          "abs_shap": 0.05374818962294211,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 97.0,
+          "shap_value": 0.052804662861881145,
+          "abs_shap": 0.052804662861881145,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_usb_drive",
+          "description": "Destination: removable USB drive",
+          "feature_value": 1.0,
+          "shap_value": 0.04730842222524548,
+          "abs_shap": 0.04730842222524548,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.060)",
+        "Action type: file read (action_read=1) -> elevated risk (+0.054)",
+        "After-hours activity flag (outside 08:00-18:00) (is_after_hours=1) -> elevated risk (+0.054)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=97) -> elevated risk (+0.053)",
+        "Destination: removable USB drive (dest_usb_drive=1) -> elevated risk (+0.047)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00018701",
+      "user_id": "USR-0043",
+      "timestamp": "2026-03-02 01:31:53",
+      "anomaly_scenario": "after_hours_access"
+    },
+    {
+      "rank": 6,
+      "row_index": 1035,
+      "score": 0.5899663293335328,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.058816849200192076,
+          "abs_shap": 0.058816849200192076,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 132.0,
+          "shap_value": 0.053541519867693795,
+          "abs_shap": 0.053541519867693795,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_after_hours",
+          "description": "After-hours activity flag (outside 08:00-18:00)",
+          "feature_value": 1.0,
+          "shap_value": 0.051361593363313564,
+          "abs_shap": 0.051361593363313564,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "action_download",
+          "description": "Action type: file download",
+          "feature_value": 1.0,
+          "shap_value": 0.03737218076997468,
+          "abs_shap": 0.03737218076997468,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_sensitive_files",
+          "description": "Graph: distinct sensitive files accessed by user",
+          "feature_value": 71.0,
+          "shap_value": 0.03324117300026146,
+          "abs_shap": 0.03324117300026146,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.059)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=132) -> elevated risk (+0.054)",
+        "After-hours activity flag (outside 08:00-18:00) (is_after_hours=1) -> elevated risk (+0.051)",
+        "Action type: file download (action_download=1) -> elevated risk (+0.037)",
+        "Graph: distinct sensitive files accessed by user (graph_user_sensitive_files=71) -> elevated risk (+0.033)"
+      ],
+      "actual_is_anomaly": 0,
+      "event_id": "EVT-00018036",
+      "user_id": "USR-0028",
+      "timestamp": "2026-02-28 07:33:50",
+      "anomaly_scenario": "benign"
+    },
+    {
+      "rank": 7,
+      "row_index": 2204,
+      "score": 0.5877648149734424,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "user_bytes_deviation",
+          "description": "Transfer volume Z-score vs. user baseline",
+          "feature_value": 10.0,
+          "shap_value": 0.07783049496111762,
+          "abs_shap": 0.07783049496111762,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.060889063520762635,
+          "abs_shap": 0.060889063520762635,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 132.0,
+          "shap_value": 0.05040811522144479,
+          "abs_shap": 0.05040811522144479,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_personal_cloud",
+          "description": "Destination: unauthorized personal cloud",
+          "feature_value": 1.0,
+          "shap_value": 0.047720318709634314,
+          "abs_shap": 0.047720318709634314,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_file_degree",
+          "description": "Graph: distinct users historically accessing this file",
+          "feature_value": 27.0,
+          "shap_value": 0.03326509434814666,
+          "abs_shap": 0.03326509434814666,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Transfer volume Z-score vs. user baseline (user_bytes_deviation=10) -> elevated risk (+0.078)",
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.061)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=132) -> elevated risk (+0.050)",
+        "Destination: unauthorized personal cloud (dest_personal_cloud=1) -> elevated risk (+0.048)",
+        "Graph: distinct users historically accessing this file (graph_file_degree=27) -> elevated risk (+0.033)"
+      ],
+      "actual_is_anomaly": 1,
+      "event_id": "EVT-00019205",
+      "user_id": "USR-0028",
+      "timestamp": "2026-03-03 13:38:05",
+      "anomaly_scenario": "volume_exfiltration"
+    },
+    {
+      "rank": 8,
+      "row_index": 1672,
+      "score": 0.5873588143892899,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.06350104386141203,
+          "abs_shap": 0.06350104386141203,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_after_hours",
+          "description": "After-hours activity flag (outside 08:00-18:00)",
+          "feature_value": 1.0,
+          "shap_value": 0.05389683831680847,
+          "abs_shap": 0.05389683831680847,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 132.0,
+          "shap_value": 0.04536054967218963,
+          "abs_shap": 0.04536054967218963,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "action_write",
+          "description": "Action type: file write",
+          "feature_value": 1.0,
+          "shap_value": 0.038950933115674775,
+          "abs_shap": 0.038950933115674775,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree_centrality",
+          "description": "Graph: normalized user degree centrality",
+          "feature_value": 0.44,
+          "shap_value": 0.03112762371798084,
+          "abs_shap": 0.03112762371798084,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.064)",
+        "After-hours activity flag (outside 08:00-18:00) (is_after_hours=1) -> elevated risk (+0.054)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=132) -> elevated risk (+0.045)",
+        "Action type: file write (action_write=1) -> elevated risk (+0.039)",
+        "Graph: normalized user degree centrality (graph_user_degree_centrality=0.44) -> elevated risk (+0.031)"
+      ],
+      "actual_is_anomaly": 0,
+      "event_id": "EVT-00018673",
+      "user_id": "USR-0028",
+      "timestamp": "2026-03-01 19:39:26",
+      "anomaly_scenario": "benign"
+    },
+    {
+      "rank": 9,
+      "row_index": 1674,
+      "score": 0.5868970186731869,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "user_prior_total_bytes",
+          "description": "User prior cumulative bytes transferred",
+          "feature_value": 8014290900.0,
+          "shap_value": 0.05794453059859724,
+          "abs_shap": 0.05794453059859724,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "is_after_hours",
+          "description": "After-hours activity flag (outside 08:00-18:00)",
+          "feature_value": 1.0,
+          "shap_value": 0.05657098586456143,
+          "abs_shap": 0.05657098586456143,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dept_engineering",
+          "description": "Department: Engineering",
+          "feature_value": 1.0,
+          "shap_value": 0.054944750728131604,
+          "abs_shap": 0.054944750728131604,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 1.0,
+          "shap_value": 0.050072688216162516,
+          "abs_shap": 0.050072688216162516,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 87.0,
+          "shap_value": 0.04520288697383513,
+          "abs_shap": 0.04520288697383513,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "User prior cumulative bytes transferred (user_prior_total_bytes=8.01e+09) -> elevated risk (+0.058)",
+        "After-hours activity flag (outside 08:00-18:00) (is_after_hours=1) -> elevated risk (+0.057)",
+        "Department: Engineering (dept_engineering=1) -> elevated risk (+0.055)",
+        "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.050)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=87) -> elevated risk (+0.045)"
+      ],
+      "actual_is_anomaly": 0,
+      "event_id": "EVT-00018675",
+      "user_id": "USR-0002",
+      "timestamp": "2026-03-01 19:46:20",
+      "anomaly_scenario": "benign"
+    },
+    {
+      "rank": 10,
+      "row_index": 1425,
+      "score": 0.5842950405685036,
+      "predicted_alert": 1,
+      "top_drivers": [
+        {
+          "feature": "dest_local_storage",
+          "description": "Destination: local workstation storage",
+          "feature_value": 1.0,
+          "shap_value": 0.06870048285762316,
+          "abs_shap": 0.06870048285762316,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_degree",
+          "description": "Graph: distinct files historically accessed by user",
+          "feature_value": 132.0,
+          "shap_value": 0.061492965941019384,
+          "abs_shap": 0.061492965941019384,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "dept_marketing",
+          "description": "Department: Marketing",
+          "feature_value": 1.0,
+          "shap_value": 0.06094801785467067,
+          "abs_shap": 0.06094801785467067,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "action_preview",
+          "description": "Action type: file preview",
+          "feature_value": 1.0,
+          "shap_value": 0.03931401725815177,
+          "abs_shap": 0.03931401725815177,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "graph_user_sensitive_ratio",
+          "description": "Graph: ratio of sensitive assets in user history",
+          "feature_value": 0.5378787878787878,
+          "shap_value": 0.03516094731310349,
+          "abs_shap": 0.03516094731310349,
+          "direction": "increases_risk"
+        }
+      ],
+      "narrative_reasons": [
+        "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.069)",
+        "Graph: distinct files historically accessed by user (graph_user_degree=132) -> elevated risk (+0.061)",
+        "Department: Marketing (dept_marketing=1) -> elevated risk (+0.061)",
+        "Action type: file preview (action_preview=1) -> elevated risk (+0.039)",
+        "Graph: ratio of sensitive assets in user history (graph_user_sensitive_ratio=0.538) -> elevated risk (+0.035)"
+      ],
+      "actual_is_anomaly": 0,
+      "event_id": "EVT-00018426",
+      "user_id": "USR-0028",
+      "timestamp": "2026-03-01 09:38:54",
+      "anomaly_scenario": "benign"
+    }
+  ],
+  "error_analysis": {
+    "f1_threshold_false_positives": [
+      {
+        "row_index": 551,
+        "event_id": "EVT-00017552",
+        "user_id": "USR-0006",
+        "timestamp": "2026-02-26 14:20:56",
+        "anomaly_scenario": "benign",
+        "score": 0.8885066509246826,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=15.8) -> elevated risk (+3.853)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.0968) -> lowered risk (-0.771)",
+          "Destination: corporate cloud drive (dest_cloud_drive=1) -> lowered risk (-0.383)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.368)",
+          "Hour of day (0-23) (hour_of_day=14) -> lowered risk (-0.265)"
+        ]
+      },
+      {
+        "row_index": 2165,
+        "event_id": "EVT-00019166",
+        "user_id": "USR-0006",
+        "timestamp": "2026-03-03 11:59:10",
+        "anomaly_scenario": "benign",
+        "score": 0.8763002157211304,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=15.8) -> elevated risk (+3.836)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.094) -> lowered risk (-0.778)",
+          "Destination: corporate cloud drive (dest_cloud_drive=1) -> lowered risk (-0.371)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.368)",
+          "Destination: local workstation storage (dest_local_storage=0) -> lowered risk (-0.262)"
+        ]
+      }
+    ],
+    "f1_threshold_false_negatives": [
+      {
+        "row_index": 342,
+        "event_id": "EVT-00017343",
+        "user_id": "USR-0045",
+        "timestamp": "2026-02-25 21:05:01",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.7220067381858826,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=15.5) -> elevated risk (+1.620)",
+          "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.780)",
+          "User historical off-hours access ratio (user_unusual_hour_ratio=0.17) -> lowered risk (-0.633)",
+          "Hour of day (0-23) (hour_of_day=21) -> lowered risk (-0.524)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.349)"
+        ]
+      },
+      {
+        "row_index": 1031,
+        "event_id": "EVT-00018032",
+        "user_id": "USR-0032",
+        "timestamp": "2026-02-28 04:08:02",
+        "anomaly_scenario": "after_hours_access",
+        "score": 0.6646596193313599,
+        "narrative_reasons": [
+          "Hour of day (0-23) (hour_of_day=4) -> elevated risk (+2.879)",
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=13.1) -> lowered risk (-2.378)",
+          "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.734)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.113) -> lowered risk (-0.583)",
+          "User historical off-hours access ratio (user_unusual_hour_ratio=0.172) -> lowered risk (-0.316)"
+        ]
+      },
+      {
+        "row_index": 1043,
+        "event_id": "EVT-00018044",
+        "user_id": "USR-0024",
+        "timestamp": "2026-02-28 08:05:55",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.7499116659164429,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=15.5) -> elevated risk (+2.031)",
+          "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.859)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.138) -> lowered risk (-0.797)",
+          "User historical off-hours access ratio (user_unusual_hour_ratio=0.19) -> lowered risk (-0.511)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.317)"
+        ]
+      },
+      {
+        "row_index": 1262,
+        "event_id": "EVT-00018263",
+        "user_id": "USR-0034",
+        "timestamp": "2026-02-28 15:36:06",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.15930570662021637,
+        "narrative_reasons": [
+          "Hour of day (0-23) (hour_of_day=15) -> lowered risk (-0.655)",
+          "User prior distinct files accessed (7-day rolling) (user_prior_distinct_files=28) -> lowered risk (-0.308)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.284)",
+          "Destination: local workstation storage (dest_local_storage=0) -> lowered risk (-0.278)",
+          "Graph: distinct files historically accessed by user (graph_user_degree=104) -> elevated risk (+0.255)"
+        ]
+      },
+      {
+        "row_index": 1313,
+        "event_id": "EVT-00018314",
+        "user_id": "USR-0001",
+        "timestamp": "2026-02-28 17:13:05",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.03750845789909363,
+        "narrative_reasons": [
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.12) -> lowered risk (-0.803)",
+          "Hour of day (0-23) (hour_of_day=17) -> lowered risk (-0.574)",
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=14.9) -> lowered risk (-0.554)",
+          "User historical average transfer size (user_prior_mean_bytes=8.95e+07) -> lowered risk (-0.459)",
+          "Destination: local workstation storage (dest_local_storage=0) -> lowered risk (-0.335)"
+        ]
+      },
+      {
+        "row_index": 1371,
+        "event_id": "EVT-00018372",
+        "user_id": "USR-0048",
+        "timestamp": "2026-02-28 21:45:11",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.7930042743682861,
+        "narrative_reasons": [
+          "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.760)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.0414) -> elevated risk (+0.701)",
+          "Hour of day (0-23) (hour_of_day=21) -> lowered risk (-0.607)",
+          "User historical average transfer size (user_prior_mean_bytes=8.37e+05) -> elevated risk (+0.408)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.349)"
+        ]
+      },
+      {
+        "row_index": 1732,
+        "event_id": "EVT-00018733",
+        "user_id": "USR-0051",
+        "timestamp": "2026-03-02 08:32:18",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.1369234174489975,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=11.8) -> lowered risk (-2.451)",
+          "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+1.429)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.125) -> lowered risk (-0.691)",
+          "Action type: file read (action_read=1) -> elevated risk (+0.322)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.307)"
+        ]
+      },
+      {
+        "row_index": 2683,
+        "event_id": "EVT-00019684",
+        "user_id": "USR-0047",
+        "timestamp": "2026-03-05 08:10:32",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.0926123708486557,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=14.5) -> lowered risk (-2.029)",
+          "Destination: internal server (dest_internal_server=1) -> lowered risk (-0.544)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.452)",
+          "User historical off-hours access ratio (user_unusual_hour_ratio=0.179) -> lowered risk (-0.393)",
+          "Action type: file download (action_download=1) -> elevated risk (+0.346)"
+        ]
+      },
+      {
+        "row_index": 2769,
+        "event_id": "EVT-00019770",
+        "user_id": "USR-0017",
+        "timestamp": "2026-03-05 11:01:46",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.7284016609191895,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=15.6) -> elevated risk (+2.415)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.12) -> lowered risk (-0.927)",
+          "Target asset classified sensitive/confidential (is_sensitive_file=0) -> lowered risk (-0.325)",
+          "Graph: distinct files historically accessed by user (graph_user_degree=98) -> elevated risk (+0.239)",
+          "Hour of day (0-23) (hour_of_day=11) -> lowered risk (-0.238)"
+        ]
+      },
+      {
+        "row_index": 2946,
+        "event_id": "EVT-00019947",
+        "user_id": "USR-0001",
+        "timestamp": "2026-03-05 17:26:24",
+        "anomaly_scenario": "cross_dept_probing",
+        "score": 0.6947802901268005,
+        "narrative_reasons": [
+          "Log-scaled transfer volume ln(1 + bytes) (log_bytes_transferred=15.6) -> elevated risk (+1.888)",
+          "Transfer volume Z-score vs. user baseline (user_bytes_deviation=-0.107) -> lowered risk (-0.818)",
+          "Destination: local workstation storage (dest_local_storage=1) -> elevated risk (+0.801)",
+          "User historical off-hours access ratio (user_unusual_hour_ratio=0.168) -> lowered risk (-0.458)",
+          "Hour of day (0-23) (hour_of_day=17) -> lowered risk (-0.407)"
+        ]
+      }
+    ]
+  }
+}
