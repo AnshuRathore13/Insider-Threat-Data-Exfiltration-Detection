@@ -1,0 +1,947 @@
+{
+  "cost_configuration": {
+    "fp_triage_cost": 50.0,
+    "fn_breach_cost": 15000.0,
+    "tp_response_cost": 150.0,
+    "currency": "USD"
+  },
+  "threshold_comparison": {
+    "xgboost_f1_threshold": 0.84,
+    "xgboost_cost_optimal_threshold": 0.05904944062806092,
+    "isolation_forest_f1_threshold": 0.5347184359418081,
+    "isolation_forest_cost_optimal_threshold": 0.4653103595149029,
+    "ensemble_xgb_weight": 0.8,
+    "ensemble_cost_optimal_threshold": 0.1375564172950832
+  },
+  "security_cost_evaluation": {
+    "xgboost_f1_tuned": {
+      "currency": "USD",
+      "cost_config": {
+        "fp_triage_cost": 50.0,
+        "fn_breach_cost": 15000.0,
+        "tp_response_cost": 150.0,
+        "currency": "USD"
+      },
+      "counts": {
+        "true_positives": 100,
+        "false_positives": 2,
+        "false_negatives": 10,
+        "true_negatives": 2888,
+        "total_events": 3000,
+        "total_threats": 110
+      },
+      "cost_breakdown": {
+        "false_positive_triage_cost": 100.0,
+        "false_negative_breach_cost": 150000.0,
+        "true_positive_response_cost": 15000.0,
+        "total_security_cost": 165100.0,
+        "baseline_no_detection_cost": 1650000.0,
+        "net_savings": 1484900.0,
+        "cost_reduction_pct": 89.9939393939394,
+        "cost_per_event": 55.03333333333333
+      }
+    },
+    "xgboost_cost_tuned": {
+      "currency": "USD",
+      "cost_config": {
+        "fp_triage_cost": 50.0,
+        "fn_breach_cost": 15000.0,
+        "tp_response_cost": 150.0,
+        "currency": "USD"
+      },
+      "counts": {
+        "true_positives": 109,
+        "false_positives": 344,
+        "false_negatives": 1,
+        "true_negatives": 2546,
+        "total_events": 3000,
+        "total_threats": 110
+      },
+      "cost_breakdown": {
+        "false_positive_triage_cost": 17200.0,
+        "false_negative_breach_cost": 15000.0,
+        "true_positive_response_cost": 16350.0,
+        "total_security_cost": 48550.0,
+        "baseline_no_detection_cost": 1650000.0,
+        "net_savings": 1601450.0,
+        "cost_reduction_pct": 97.05757575757575,
+        "cost_per_event": 16.183333333333334
+      }
+    },
+    "isolation_forest_f1_tuned": {
+      "currency": "USD",
+      "cost_config": {
+        "fp_triage_cost": 50.0,
+        "fn_breach_cost": 15000.0,
+        "tp_response_cost": 150.0,
+        "currency": "USD"
+      },
+      "counts": {
+        "true_positives": 54,
+        "false_positives": 141,
+        "false_negatives": 56,
+        "true_negatives": 2749,
+        "total_events": 3000,
+        "total_threats": 110
+      },
+      "cost_breakdown": {
+        "false_positive_triage_cost": 7050.0,
+        "false_negative_breach_cost": 840000.0,
+        "true_positive_response_cost": 8100.0,
+        "total_security_cost": 855150.0,
+        "baseline_no_detection_cost": 1650000.0,
+        "net_savings": 794850.0,
+        "cost_reduction_pct": 48.17272727272727,
+        "cost_per_event": 285.05
+      }
+    },
+    "isolation_forest_cost_tuned": {
+      "currency": "USD",
+      "cost_config": {
+        "fp_triage_cost": 50.0,
+        "fn_breach_cost": 15000.0,
+        "tp_response_cost": 150.0,
+        "currency": "USD"
+      },
+      "counts": {
+        "true_positives": 110,
+        "false_positives": 2426,
+        "false_negatives": 0,
+        "true_negatives": 464,
+        "total_events": 3000,
+        "total_threats": 110
+      },
+      "cost_breakdown": {
+        "false_positive_triage_cost": 121300.0,
+        "false_negative_breach_cost": 0.0,
+        "true_positive_response_cost": 16500.0,
+        "total_security_cost": 137800.0,
+        "baseline_no_detection_cost": 1650000.0,
+        "net_savings": 1512200.0,
+        "cost_reduction_pct": 91.64848484848484,
+        "cost_per_event": 45.93333333333333
+      }
+    },
+    "ensemble_cost_tuned": {
+      "currency": "USD",
+      "cost_config": {
+        "fp_triage_cost": 50.0,
+        "fn_breach_cost": 15000.0,
+        "tp_response_cost": 150.0,
+        "currency": "USD"
+      },
+      "counts": {
+        "true_positives": 108,
+        "false_positives": 338,
+        "false_negatives": 2,
+        "true_negatives": 2552,
+        "total_events": 3000,
+        "total_threats": 110
+      },
+      "cost_breakdown": {
+        "false_positive_triage_cost": 16900.0,
+        "false_negative_breach_cost": 30000.0,
+        "true_positive_response_cost": 16200.0,
+        "total_security_cost": 63100.0,
+        "baseline_no_detection_cost": 1650000.0,
+        "net_savings": 1586900.0,
+        "cost_reduction_pct": 96.17575757575759,
+        "cost_per_event": 21.033333333333335
+      }
+    }
+  },
+  "cost_tuned_classification_metrics": {
+    "xgboost_cost_tuned": {
+      "model_name": "XGBoost_CostTuned",
+      "sample_count": 3000,
+      "operational_threshold": 0.05904944062806092,
+      "confusion_matrix": {
+        "true_negatives": 2546,
+        "false_positives": 344,
+        "false_negatives": 1,
+        "true_positives": 109,
+        "raw_matrix": [
+          [
+            2546,
+            344
+          ],
+          [
+            1,
+            109
+          ]
+        ]
+      },
+      "classification_metrics": {
+        "accuracy": 0.885,
+        "balanced_accuracy": 0.9359389745202894,
+        "precision": 0.24061810154525387,
+        "recall": 0.990909090909091,
+        "f1_score": 0.3872113676731794,
+        "specificity": 0.8809688581314878,
+        "false_positive_rate": 0.11903114186851212
+      },
+      "per_class": {
+        "normal_class_0": {
+          "support": 2890,
+          "precision": 0.9996073812328229,
+          "recall": 0.8809688581314878,
+          "f1": 0.9365458892771749
+        },
+        "threat_class_1": {
+          "support": 110,
+          "precision": 0.24061810154525387,
+          "recall": 0.990909090909091,
+          "f1": 0.3872113676731794
+        }
+      },
+      "ranking_metrics": {
+        "roc_auc": 0.9968103177099717,
+        "pr_auc": 0.9757369223176853
+      },
+      "soc_operational_metrics": {
+        "test_threat_prevalence": 0.03666666666666667,
+        "random_baseline_precision": 0.03666666666666667,
+        "precision_at_1pct": {
+          "budget_ratio": 0.01,
+          "alerts_investigated_k": 30,
+          "precision": 1.0,
+          "lift_over_random": 27.272727272727273
+        },
+        "precision_at_5pct": {
+          "budget_ratio": 0.05,
+          "alerts_investigated_k": 150,
+          "precision": 0.7066666666666667,
+          "lift_over_random": 19.272727272727273
+        }
+      }
+    },
+    "ensemble_cost_tuned": {
+      "model_name": "DualLayerEnsemble_CostTuned",
+      "sample_count": 3000,
+      "operational_threshold": 0.1375564172950832,
+      "confusion_matrix": {
+        "true_negatives": 2552,
+        "false_positives": 338,
+        "false_negatives": 2,
+        "true_positives": 108,
+        "raw_matrix": [
+          [
+            2552,
+            338
+          ],
+          [
+            2,
+            108
+          ]
+        ]
+      },
+      "classification_metrics": {
+        "accuracy": 0.8866666666666667,
+        "balanced_accuracy": 0.9324315822585718,
+        "precision": 0.242152466367713,
+        "recall": 0.9818181818181818,
+        "f1_score": 0.38848920863309355,
+        "specificity": 0.8830449826989619,
+        "false_positive_rate": 0.11695501730103806
+      },
+      "per_class": {
+        "normal_class_0": {
+          "support": 2890,
+          "precision": 0.9992169146436961,
+          "recall": 0.8830449826989619,
+          "f1": 0.9375459221160911
+        },
+        "threat_class_1": {
+          "support": 110,
+          "precision": 0.242152466367713,
+          "recall": 0.9818181818181818,
+          "f1": 0.38848920863309355
+        }
+      },
+      "ranking_metrics": {
+        "roc_auc": 0.9959955960994024,
+        "pr_auc": 0.9745346152092698
+      },
+      "soc_operational_metrics": {
+        "test_threat_prevalence": 0.03666666666666667,
+        "random_baseline_precision": 0.03666666666666667,
+        "precision_at_1pct": {
+          "budget_ratio": 0.01,
+          "alerts_investigated_k": 30,
+          "precision": 1.0,
+          "lift_over_random": 27.272727272727273
+        },
+        "precision_at_5pct": {
+          "budget_ratio": 0.05,
+          "alerts_investigated_k": 150,
+          "precision": 0.7066666666666667,
+          "lift_over_random": 19.272727272727273
+        }
+      }
+    }
+  },
+  "precision_at_k_curves": {
+    "XGBoost": [
+      {
+        "budget_ratio": 0.005,
+        "budget_pct": 0.5,
+        "k": 15,
+        "tp_at_k": 15,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.13636363636363635,
+        "f1_at_k": 0.24000000000000002,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1427250.0,
+        "net_savings": 222750.0
+      },
+      {
+        "budget_ratio": 0.01,
+        "budget_pct": 1.0,
+        "k": 30,
+        "tp_at_k": 30,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.2727272727272727,
+        "f1_at_k": 0.42857142857142855,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1204500.0,
+        "net_savings": 445500.0
+      },
+      {
+        "budget_ratio": 0.02,
+        "budget_pct": 2.0,
+        "k": 60,
+        "tp_at_k": 60,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.5454545454545454,
+        "f1_at_k": 0.7058823529411764,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 759000.0,
+        "net_savings": 891000.0
+      },
+      {
+        "budget_ratio": 0.03,
+        "budget_pct": 3.0,
+        "k": 90,
+        "tp_at_k": 90,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.8181818181818182,
+        "f1_at_k": 0.9,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 313500.0,
+        "net_savings": 1336500.0
+      },
+      {
+        "budget_ratio": 0.05,
+        "budget_pct": 5.0,
+        "k": 150,
+        "tp_at_k": 106,
+        "fp_at_k": 44,
+        "precision_at_k": 0.7066666666666667,
+        "recall_at_k": 0.9636363636363636,
+        "f1_at_k": 0.8153846153846154,
+        "lift_at_k": 19.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 78100.0,
+        "net_savings": 1571900.0
+      },
+      {
+        "budget_ratio": 0.075,
+        "budget_pct": 7.5,
+        "k": 225,
+        "tp_at_k": 108,
+        "fp_at_k": 117,
+        "precision_at_k": 0.48,
+        "recall_at_k": 0.9818181818181818,
+        "f1_at_k": 0.644776119402985,
+        "lift_at_k": 13.09090909090909,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 52050.0,
+        "net_savings": 1597950.0
+      },
+      {
+        "budget_ratio": 0.1,
+        "budget_pct": 10.0,
+        "k": 300,
+        "tp_at_k": 108,
+        "fp_at_k": 192,
+        "precision_at_k": 0.36,
+        "recall_at_k": 0.9818181818181818,
+        "f1_at_k": 0.526829268292683,
+        "lift_at_k": 9.818181818181818,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 55800.0,
+        "net_savings": 1594200.0
+      },
+      {
+        "budget_ratio": 0.15,
+        "budget_pct": 15.0,
+        "k": 450,
+        "tp_at_k": 109,
+        "fp_at_k": 341,
+        "precision_at_k": 0.24222222222222223,
+        "recall_at_k": 0.990909090909091,
+        "f1_at_k": 0.38928571428571435,
+        "lift_at_k": 6.606060606060606,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 48400.0,
+        "net_savings": 1601600.0
+      }
+    ],
+    "Dual-Layer Ensemble": [
+      {
+        "budget_ratio": 0.005,
+        "budget_pct": 0.5,
+        "k": 15,
+        "tp_at_k": 15,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.13636363636363635,
+        "f1_at_k": 0.24000000000000002,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1427250.0,
+        "net_savings": 222750.0
+      },
+      {
+        "budget_ratio": 0.01,
+        "budget_pct": 1.0,
+        "k": 30,
+        "tp_at_k": 30,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.2727272727272727,
+        "f1_at_k": 0.42857142857142855,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1204500.0,
+        "net_savings": 445500.0
+      },
+      {
+        "budget_ratio": 0.02,
+        "budget_pct": 2.0,
+        "k": 60,
+        "tp_at_k": 60,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.5454545454545454,
+        "f1_at_k": 0.7058823529411764,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 759000.0,
+        "net_savings": 891000.0
+      },
+      {
+        "budget_ratio": 0.03,
+        "budget_pct": 3.0,
+        "k": 90,
+        "tp_at_k": 90,
+        "fp_at_k": 0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.8181818181818182,
+        "f1_at_k": 0.9,
+        "lift_at_k": 27.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 313500.0,
+        "net_savings": 1336500.0
+      },
+      {
+        "budget_ratio": 0.05,
+        "budget_pct": 5.0,
+        "k": 150,
+        "tp_at_k": 106,
+        "fp_at_k": 44,
+        "precision_at_k": 0.7066666666666667,
+        "recall_at_k": 0.9636363636363636,
+        "f1_at_k": 0.8153846153846154,
+        "lift_at_k": 19.272727272727273,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 78100.0,
+        "net_savings": 1571900.0
+      },
+      {
+        "budget_ratio": 0.075,
+        "budget_pct": 7.5,
+        "k": 225,
+        "tp_at_k": 107,
+        "fp_at_k": 118,
+        "precision_at_k": 0.47555555555555556,
+        "recall_at_k": 0.9727272727272728,
+        "f1_at_k": 0.6388059701492537,
+        "lift_at_k": 12.96969696969697,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 66950.0,
+        "net_savings": 1583050.0
+      },
+      {
+        "budget_ratio": 0.1,
+        "budget_pct": 10.0,
+        "k": 300,
+        "tp_at_k": 108,
+        "fp_at_k": 192,
+        "precision_at_k": 0.36,
+        "recall_at_k": 0.9818181818181818,
+        "f1_at_k": 0.526829268292683,
+        "lift_at_k": 9.818181818181818,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 55800.0,
+        "net_savings": 1594200.0
+      },
+      {
+        "budget_ratio": 0.15,
+        "budget_pct": 15.0,
+        "k": 450,
+        "tp_at_k": 108,
+        "fp_at_k": 342,
+        "precision_at_k": 0.24,
+        "recall_at_k": 0.9818181818181818,
+        "f1_at_k": 0.38571428571428573,
+        "lift_at_k": 6.545454545454545,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 63300.0,
+        "net_savings": 1586700.0
+      }
+    ],
+    "Isolation Forest": [
+      {
+        "budget_ratio": 0.005,
+        "budget_pct": 0.5,
+        "k": 15,
+        "tp_at_k": 5,
+        "fp_at_k": 10,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 0.045454545454545456,
+        "f1_at_k": 0.08,
+        "lift_at_k": 9.09090909090909,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1576250.0,
+        "net_savings": 73750.0
+      },
+      {
+        "budget_ratio": 0.01,
+        "budget_pct": 1.0,
+        "k": 30,
+        "tp_at_k": 11,
+        "fp_at_k": 19,
+        "precision_at_k": 0.36666666666666664,
+        "recall_at_k": 0.1,
+        "f1_at_k": 0.15714285714285714,
+        "lift_at_k": 10.0,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1487600.0,
+        "net_savings": 162400.0
+      },
+      {
+        "budget_ratio": 0.02,
+        "budget_pct": 2.0,
+        "k": 60,
+        "tp_at_k": 22,
+        "fp_at_k": 38,
+        "precision_at_k": 0.36666666666666664,
+        "recall_at_k": 0.2,
+        "f1_at_k": 0.25882352941176473,
+        "lift_at_k": 10.0,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1325200.0,
+        "net_savings": 324800.0
+      },
+      {
+        "budget_ratio": 0.03,
+        "budget_pct": 3.0,
+        "k": 90,
+        "tp_at_k": 30,
+        "fp_at_k": 60,
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 0.2727272727272727,
+        "f1_at_k": 0.3,
+        "lift_at_k": 9.09090909090909,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 1207500.0,
+        "net_savings": 442500.0
+      },
+      {
+        "budget_ratio": 0.05,
+        "budget_pct": 5.0,
+        "k": 150,
+        "tp_at_k": 45,
+        "fp_at_k": 105,
+        "precision_at_k": 0.3,
+        "recall_at_k": 0.4090909090909091,
+        "f1_at_k": 0.34615384615384615,
+        "lift_at_k": 8.181818181818182,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 987000.0,
+        "net_savings": 663000.0
+      },
+      {
+        "budget_ratio": 0.075,
+        "budget_pct": 7.5,
+        "k": 225,
+        "tp_at_k": 57,
+        "fp_at_k": 168,
+        "precision_at_k": 0.25333333333333335,
+        "recall_at_k": 0.5181818181818182,
+        "f1_at_k": 0.34029850746268664,
+        "lift_at_k": 6.90909090909091,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 811950.0,
+        "net_savings": 838050.0
+      },
+      {
+        "budget_ratio": 0.1,
+        "budget_pct": 10.0,
+        "k": 300,
+        "tp_at_k": 60,
+        "fp_at_k": 240,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5454545454545454,
+        "f1_at_k": 0.29268292682926833,
+        "lift_at_k": 5.454545454545455,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 771000.0,
+        "net_savings": 879000.0
+      },
+      {
+        "budget_ratio": 0.15,
+        "budget_pct": 15.0,
+        "k": 450,
+        "tp_at_k": 72,
+        "fp_at_k": 378,
+        "precision_at_k": 0.16,
+        "recall_at_k": 0.6545454545454545,
+        "f1_at_k": 0.2571428571428571,
+        "lift_at_k": 4.363636363636363,
+        "baseline_prevalence": 0.03666666666666667,
+        "total_security_cost": 599700.0,
+        "net_savings": 1050300.0
+      }
+    ]
+  },
+  "shap_verification": {
+    "xgboost_additivity": {
+      "model_kind": "xgboost",
+      "target_space": "log_odds_margin",
+      "max_abs_diff": 2.439599484205246e-06,
+      "passed": true
+    },
+    "isolation_forest_additivity": {
+      "model_kind": "isolation_forest",
+      "target_space": "normalized_path_exponent_to_threat_score",
+      "max_abs_diff": 3.3306690738754696e-16,
+      "passed": true
+    }
+  },
+  "global_shap_importance": {
+    "xgboost_top15": [
+      {
+        "feature": "log_bytes_transferred",
+        "description": "Log-scaled transfer volume ln(1 + bytes)",
+        "mean_abs_shap": 2.4666283803780096,
+        "mean_shap": -2.1444410645184884,
+        "mean_shap_on_threats": 3.877607943049886,
+        "mean_abs_shap_on_threats": 4.061232377521017,
+        "mean_shap_on_normal": -2.3736540025228208,
+        "importance_share_pct": 36.11443769850546
+      },
+      {
+        "feature": "user_bytes_deviation",
+        "description": "Transfer volume Z-score vs. user baseline",
+        "mean_abs_shap": 0.5205568270484606,
+        "mean_shap": -0.378214682865267,
+        "mean_shap_on_threats": 0.512429466962137,
+        "mean_abs_shap_on_threats": 0.6550915929234841,
+        "mean_shap_on_normal": -0.41211463320471836,
+        "importance_share_pct": 7.621584689661392
+      },
+      {
+        "feature": "dest_local_storage",
+        "description": "Destination: local workstation storage",
+        "mean_abs_shap": 0.4264718024159471,
+        "mean_shap": -0.22544825309763353,
+        "mean_shap_on_threats": -0.0694335825741291,
+        "mean_abs_shap_on_threats": 0.20347662154923785,
+        "mean_shap_on_normal": -0.2313865277542375,
+        "importance_share_pct": 6.244065567817613
+      },
+      {
+        "feature": "action_write",
+        "description": "Action type: file write",
+        "mean_abs_shap": 0.39004383256658914,
+        "mean_shap": -0.27457080941771467,
+        "mean_shap_on_threats": 0.08967594958164475,
+        "mean_abs_shap_on_threats": 0.08967594958164475,
+        "mean_shap_on_normal": -0.2884348729090398,
+        "importance_share_pct": 5.710715810686358
+      },
+      {
+        "feature": "action_preview",
+        "description": "Action type: file preview",
+        "mean_abs_shap": 0.38979571957265335,
+        "mean_shap": -0.28220257835711043,
+        "mean_shap_on_threats": 0.08308901475234465,
+        "mean_abs_shap_on_threats": 0.08308901475234465,
+        "mean_shap_on_normal": -0.2961064106207921,
+        "importance_share_pct": 5.707083134871482
+      },
+      {
+        "feature": "hour_of_day",
+        "description": "Hour of day (0-23)",
+        "mean_abs_shap": 0.2958489242254291,
+        "mean_shap": -0.22504505390992077,
+        "mean_shap_on_threats": 0.5133291098881851,
+        "mean_abs_shap_on_threats": 0.7441018010404977,
+        "mean_shap_on_normal": -0.2531492608364923,
+        "importance_share_pct": 4.33158785778332
+      },
+      {
+        "feature": "is_sensitive_file",
+        "description": "Target asset classified sensitive/confidential",
+        "mean_abs_shap": 0.26395366495350997,
+        "mean_shap": -0.17754592521488666,
+        "mean_shap_on_threats": 0.06815338500521399,
+        "mean_abs_shap_on_threats": 0.22875725261189722,
+        "mean_shap_on_normal": -0.18689780207447526,
+        "importance_share_pct": 3.8646024930576957
+      },
+      {
+        "feature": "user_prior_event_count",
+        "description": "User prior historical event count",
+        "mean_abs_shap": 0.2517720845018824,
+        "mean_shap": 0.2517720845018824,
+        "mean_shap_on_threats": 0.10265091407028111,
+        "mean_abs_shap_on_threats": 0.10265091407028111,
+        "mean_shap_on_normal": 0.2574479768020472,
+        "importance_share_pct": 3.686249348421365
+      },
+      {
+        "feature": "graph_user_degree",
+        "description": "Graph: distinct files historically accessed by user",
+        "mean_abs_shap": 0.2322064196834108,
+        "mean_shap": 0.22751887422260672,
+        "mean_shap_on_threats": 0.1326085525988178,
+        "mean_abs_shap_on_threats": 0.1326085525988178,
+        "mean_shap_on_normal": 0.23113137781382362,
+        "importance_share_pct": 3.399784233231112
+      },
+      {
+        "feature": "user_prior_sensitive_count",
+        "description": "User prior sensitive file accesses",
+        "mean_abs_shap": 0.1594180199156205,
+        "mean_shap": -0.1166140179981788,
+        "mean_shap_on_threats": -0.08242561888288367,
+        "mean_abs_shap_on_threats": 0.08242561888288367,
+        "mean_shap_on_normal": -0.11791530654581979,
+        "importance_share_pct": 2.3340735856527677
+      },
+      {
+        "feature": "user_prior_mean_bytes",
+        "description": "User historical average transfer size",
+        "mean_abs_shap": 0.1592506513480912,
+        "mean_shap": -0.07385817486344604,
+        "mean_shap_on_threats": -0.039699758011424405,
+        "mean_abs_shap_on_threats": 0.11928941377396272,
+        "mean_shap_on_normal": -0.07515832221767524,
+        "importance_share_pct": 2.331623106386086
+      },
+      {
+        "feature": "user_unusual_hour_ratio",
+        "description": "User historical off-hours access ratio",
+        "mean_abs_shap": 0.14767679873240802,
+        "mean_shap": -0.12441765856735097,
+        "mean_shap_on_threats": -0.11428450605916705,
+        "mean_abs_shap_on_threats": 0.12901300949637184,
+        "mean_shap_on_normal": -0.12480334949326802,
+        "importance_share_pct": 2.162167835966827
+      },
+      {
+        "feature": "graph_user_degree_centrality",
+        "description": "Graph: normalized user degree centrality",
+        "mean_abs_shap": 0.14218600890102487,
+        "mean_shap": 0.13866442562500014,
+        "mean_shap_on_threats": 0.07887807908383283,
+        "mean_abs_shap_on_threats": 0.07992185670035806,
+        "mean_shap_on_normal": 0.14094003051065013,
+        "importance_share_pct": 2.0817759987291944
+      },
+      {
+        "feature": "dest_cloud_drive",
+        "description": "Destination: corporate cloud drive",
+        "mean_abs_shap": 0.1264171168617904,
+        "mean_shap": -0.049934474774946766,
+        "mean_shap_on_threats": -0.025768774104389276,
+        "mean_abs_shap_on_threats": 0.10427051467651671,
+        "mean_shap_on_normal": -0.050854276530573526,
+        "importance_share_pct": 1.8509002520396511
+      },
+      {
+        "feature": "dest_internal_server",
+        "description": "Destination: internal server",
+        "mean_abs_shap": 0.11688248954201118,
+        "mean_shap": -0.09303552246373147,
+        "mean_shap_on_threats": 0.03371618498455394,
+        "mean_abs_shap_on_threats": 0.07007193619554693,
+        "mean_shap_on_normal": -0.0978599819167804,
+        "importance_share_pct": 1.7113017186497672
+      }
+    ],
+    "isolation_forest_top15": [
+      {
+        "feature": "graph_user_degree",
+        "description": "Graph: distinct files historically accessed by user",
+        "mean_abs_shap": 0.03403325492287143,
+        "mean_shap": 0.033955011158723084,
+        "mean_shap_on_threats": 0.03393133946065186,
+        "mean_abs_shap_on_threats": 0.03403066659977969,
+        "mean_shap_on_normal": 0.033955912157611595,
+        "importance_share_pct": 7.604493106690646
+      },
+      {
+        "feature": "graph_user_sensitive_files",
+        "description": "Graph: distinct sensitive files accessed by user",
+        "mean_abs_shap": 0.022382911073911858,
+        "mean_shap": 0.02178738504576016,
+        "mean_shap_on_threats": 0.01848958622940891,
+        "mean_abs_shap_on_threats": 0.019168775101051715,
+        "mean_shap_on_normal": 0.021912906800015758,
+        "importance_share_pct": 5.001305145657562
+      },
+      {
+        "feature": "dept_marketing",
+        "description": "Department: Marketing",
+        "mean_abs_shap": 0.020531950778142655,
+        "mean_shap": -0.0005010013008811874,
+        "mean_shap_on_threats": -0.001882689641140825,
+        "mean_abs_shap_on_threats": 0.018626307428521904,
+        "mean_shap_on_normal": -0.0004484110872380889,
+        "importance_share_pct": 4.587720995630357
+      },
+      {
+        "feature": "action_read",
+        "description": "Action type: file read",
+        "mean_abs_shap": 0.02049930334260453,
+        "mean_shap": 0.0014394850100466984,
+        "mean_shap_on_threats": 0.0005414165492624258,
+        "mean_abs_shap_on_threats": 0.01996047493793592,
+        "mean_shap_on_normal": 0.0014736675466163417,
+        "importance_share_pct": 4.5804261541859095
+      },
+      {
+        "feature": "dept_sales",
+        "description": "Department: Sales",
+        "mean_abs_shap": 0.019747035593507788,
+        "mean_shap": 0.00028022155489948724,
+        "mean_shap_on_threats": 0.003657658919036494,
+        "mean_abs_shap_on_threats": 0.020688258062728608,
+        "mean_shap_on_normal": 0.0001516685756416769,
+        "importance_share_pct": 4.412337179876625
+      },
+      {
+        "feature": "dept_finance",
+        "description": "Department: Finance",
+        "mean_abs_shap": 0.018524732301316293,
+        "mean_shap": 0.0016796922524343445,
+        "mean_shap_on_threats": 0.0013595609305658042,
+        "mean_abs_shap_on_threats": 0.01585047781713662,
+        "mean_shap_on_normal": 0.001691877181640412,
+        "importance_share_pct": 4.139222046433747
+      },
+      {
+        "feature": "action_write",
+        "description": "Action type: file write",
+        "mean_abs_shap": 0.018339427437110287,
+        "mean_shap": -3.092411034887252e-05,
+        "mean_shap_on_threats": -0.010068458376348417,
+        "mean_abs_shap_on_threats": 0.010068458376348417,
+        "mean_shap_on_normal": 0.0003511273669037051,
+        "importance_share_pct": 4.097816968791766
+      },
+      {
+        "feature": "graph_file_degree",
+        "description": "Graph: distinct users historically accessing this file",
+        "mean_abs_shap": 0.018147089630700306,
+        "mean_shap": 0.014958270381160006,
+        "mean_shap_on_threats": 0.018885734648316617,
+        "mean_abs_shap_on_threats": 0.020858684973347905,
+        "mean_shap_on_normal": 0.014808782121856455,
+        "importance_share_pct": 4.054840429336007
+      },
+      {
+        "feature": "dept_legal",
+        "description": "Department: Legal",
+        "mean_abs_shap": 0.01801540016586503,
+        "mean_shap": -0.001223494730794123,
+        "mean_shap_on_threats": -0.0017470874150669832,
+        "mean_abs_shap_on_threats": 0.016532684382999503,
+        "mean_shap_on_normal": -0.001203565597482697,
+        "importance_share_pct": 4.025415338205783
+      },
+      {
+        "feature": "action_preview",
+        "description": "Action type: file preview",
+        "mean_abs_shap": 0.017364349434100448,
+        "mean_shap": 0.00022748388269156806,
+        "mean_shap_on_threats": -0.00890025174803195,
+        "mean_abs_shap_on_threats": 0.00890025174803195,
+        "mean_shap_on_normal": 0.0005749063461447129,
+        "importance_share_pct": 3.8799425994674586
+      },
+      {
+        "feature": "is_after_hours",
+        "description": "After-hours activity flag (outside 08:00-18:00)",
+        "mean_abs_shap": 0.01689677827493414,
+        "mean_shap": 0.0010873720436718021,
+        "mean_shap_on_threats": 0.021323824218785026,
+        "mean_abs_shap_on_threats": 0.03146760156147584,
+        "mean_shap_on_normal": 0.00031712645915192176,
+        "importance_share_pct": 3.7754670897101468
+      },
+      {
+        "feature": "dept_it_admin",
+        "description": "Department: IT Admin",
+        "mean_abs_shap": 0.01675973297287538,
+        "mean_shap": 0.0010252789678838953,
+        "mean_shap_on_threats": 0.0014993051720863335,
+        "mean_abs_shap_on_threats": 0.014799974290896845,
+        "mean_shap_on_normal": 0.0010072364480007542,
+        "importance_share_pct": 3.744845274160268
+      },
+      {
+        "feature": "user_prior_event_count",
+        "description": "User prior historical event count",
+        "mean_abs_shap": 0.015752233053730254,
+        "mean_shap": 0.015752233053730254,
+        "mean_shap_on_threats": 0.015430173471462763,
+        "mean_abs_shap_on_threats": 0.015430173471462763,
+        "mean_shap_on_normal": 0.015764491376930766,
+        "importance_share_pct": 3.5197264541269333
+      },
+      {
+        "feature": "action_download",
+        "description": "Action type: file download",
+        "mean_abs_shap": 0.015346447649553452,
+        "mean_shap": 0.0003938632365985651,
+        "mean_shap_on_threats": 0.007596296807228076,
+        "mean_abs_shap_on_threats": 0.01823086329357825,
+        "mean_shap_on_normal": 0.0001197221664361962,
+        "importance_share_pct": 3.4290565397784114
+      },
+      {
+        "feature": "dept_hr",
+        "description": "Department: Human Resources",
+        "mean_abs_shap": 0.015141365068964302,
+        "mean_shap": 0.0013467732094089285,
+        "mean_shap_on_threats": 0.0009203514053759842,
+        "mean_abs_shap_on_threats": 0.013625549427573313,
+        "mean_shap_on_normal": 0.0013630037971056857,
+        "importance_share_pct": 3.3832322695484
+      }
+    ]
+  }
+}
