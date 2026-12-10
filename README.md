@@ -207,7 +207,7 @@ Evaluated on the held-out chronological test partition (3,000 events, 110 true t
 
 ---
 
-## 🔍 Phase 4 SHAP Explainability & Security Cost Evaluation
+##  Phase 4 SHAP Explainability & Security Cost Evaluation
 
 Under asymmetric SOC cost assumptions (\$50 per false positive triage, \$150 per true incident response, \$15,000 per undetected breach), tuning decision thresholds strictly on validation data for minimum security cost yields:
 
