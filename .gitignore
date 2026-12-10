@@ -52,11 +52,7 @@ data/processed/*
 models/*
 !models/.gitkeep
 
-# Generated figures and reports
-reports/*
-!reports/.gitkeep
-reports/figures/*
-!reports/figures/.gitkeep
+# Generated figures and reports (tracked for auditability & visual inspection)
 
 # Testing & Coverage
 .pytest_cache/
