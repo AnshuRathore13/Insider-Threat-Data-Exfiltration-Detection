@@ -1,0 +1,131 @@
+{
+  "schema_provenance": {
+    "raw_dir": "data\\raw\\r4.2\\r4.2",
+    "files": {
+      "logon.csv": {
+        "path": "data\\raw\\r4.2\\r4.2\\logon.csv",
+        "size_bytes": 58514706,
+        "columns": [
+          "id",
+          "date",
+          "user",
+          "pc",
+          "activity"
+        ]
+      },
+      "device.csv": {
+        "path": "data\\raw\\r4.2\\r4.2\\device.csv",
+        "size_bytes": 28982749,
+        "columns": [
+          "id",
+          "date",
+          "user",
+          "pc",
+          "activity"
+        ]
+      },
+      "file.csv": {
+        "path": "data\\raw\\r4.2\\r4.2\\file.csv",
+        "size_bytes": 193055265,
+        "columns": [
+          "id",
+          "date",
+          "user",
+          "pc",
+          "filename",
+          "content"
+        ]
+      },
+      "email.csv": {
+        "path": "data\\raw\\r4.2\\r4.2\\email.csv",
+        "size_bytes": 1362101939,
+        "columns": [
+          "id",
+          "date",
+          "user",
+          "pc",
+          "to",
+          "cc",
+          "bcc",
+          "from",
+          "size",
+          "attachments",
+          "content"
+        ]
+      },
+      "http.csv": {
+        "path": "data\\raw\\r4.2\\r4.2\\http.csv",
+        "size_bytes": 14536257467,
+        "columns": [
+          "id",
+          "date",
+          "user",
+          "pc",
+          "url",
+          "content"
+        ]
+      }
+    },
+    "ldap": {
+      "file_count": 18,
+      "first_file": "2009-12.csv",
+      "last_file": "2011-05.csv",
+      "columns": [
+        "employee_name",
+        "user_id",
+        "email",
+        "role",
+        "business_unit",
+        "functional_unit",
+        "department",
+        "team",
+        "supervisor"
+      ]
+    }
+  },
+  "modality_ingestion": {
+    "logon": {
+      "source_file": "logon.csv",
+      "rows_ingested": 854859,
+      "user_days": 330452,
+      "elapsed_s": 119.28
+    },
+    "device": {
+      "source_file": "device.csv",
+      "rows_ingested": 405380,
+      "user_days": 55717,
+      "elapsed_s": 19.64
+    },
+    "file": {
+      "source_file": "file.csv",
+      "rows_ingested": 445581,
+      "user_days": 45907,
+      "elapsed_s": 6.63
+    },
+    "email": {
+      "source_file": "email.csv",
+      "rows_ingested": 2629979,
+      "user_days": 326985,
+      "elapsed_s": 60.26
+    },
+    "http": {
+      "source_file": "http.csv",
+      "rows_ingested": 28434423,
+      "user_days": 329845,
+      "elapsed_s": 153.01
+    }
+  },
+  "total_telemetry_rows_ingested": 32770222,
+  "total_active_user_days": 330452,
+  "unique_users": 1000,
+  "date_range": {
+    "min_date": "2010-01-02",
+    "max_date": "2011-05-17"
+  },
+  "psychometric_excluded": true,
+  "artifacts": {
+    "user_day_raw_aggregates": "data\\processed\\cert_r42\\user_day_raw_aggregates.parquet",
+    "user_day_graph_entities": "data\\processed\\cert_r42\\user_day_graph_entities.parquet",
+    "targets": "data\\processed\\cert_r42\\targets.parquet"
+  }
+}

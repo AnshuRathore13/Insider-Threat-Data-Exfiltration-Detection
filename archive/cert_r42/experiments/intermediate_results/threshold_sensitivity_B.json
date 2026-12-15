@@ -1,0 +1,558 @@
+{
+  "exp1_user_disjoint": [
+    {
+      "rule": "1. Standard Argmax (argmax_c P(c))",
+      "details": {
+        "tuned_on": "none"
+      },
+      "alert_volume": 186,
+      "alert_rate_pct": 0.27953531011887767,
+      "true_positives": 178,
+      "false_positives": 8,
+      "false_negatives": 18,
+      "true_negatives": 66335,
+      "binary_precision": 0.956989247311828,
+      "binary_recall": 0.9081632653061225,
+      "binary_f1": 0.9319371727748691,
+      "macro_f1": 0.9572661787630589,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9998794145576775,
+        "scenario_1_recall": 0.85,
+        "scenario_2_recall": 0.9127906976744186,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9998040634231627,
+        "Scenario 1 - Data Exfiltration": 0.8947368421052632,
+        "Scenario 2 - Intellectual Property Theft": 0.9345238095238095,
+        "Scenario 3 - IT Sabotage": 1.0
+      },
+      "confusion_matrix_4x4": [
+        [
+          66335,
+          1,
+          7,
+          0
+        ],
+        [
+          3,
+          17,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          157,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "rule": "2. Val-Tuned Binary F1 Gate (1 - P0 >= t_bin)",
+      "details": {
+        "tuned_on": "val_binary_f1",
+        "threshold": 0.7,
+        "val_binary_f1": 0.9653333333333334
+      },
+      "alert_volume": 174,
+      "alert_rate_pct": 0.26150077398217586,
+      "true_positives": 169,
+      "false_positives": 5,
+      "false_negatives": 27,
+      "true_negatives": 66338,
+      "binary_precision": 0.9712643678160919,
+      "binary_recall": 0.8622448979591837,
+      "binary_f1": 0.9135135135135135,
+      "macro_f1": 0.9453867027210006,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9999246340985485,
+        "scenario_1_recall": 0.8,
+        "scenario_2_recall": 0.8662790697674418,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9997588690960605,
+        "Scenario 1 - Data Exfiltration": 0.8648648648648649,
+        "Scenario 2 - Intellectual Property Theft": 0.916923076923077,
+        "Scenario 3 - IT Sabotage": 1.0
+      },
+      "confusion_matrix_4x4": [
+        [
+          66338,
+          1,
+          4,
+          0
+        ],
+        [
+          4,
+          16,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "rule": "3. Val-Tuned Macro-F1 Gate (1 - P0 >= t_macro)",
+      "details": {
+        "tuned_on": "val_macro_f1",
+        "threshold": 0.7,
+        "val_macro_f1": 0.946936890534815
+      },
+      "alert_volume": 174,
+      "alert_rate_pct": 0.26150077398217586,
+      "true_positives": 169,
+      "false_positives": 5,
+      "false_negatives": 27,
+      "true_negatives": 66338,
+      "binary_precision": 0.9712643678160919,
+      "binary_recall": 0.8622448979591837,
+      "binary_f1": 0.9135135135135135,
+      "macro_f1": 0.9453867027210006,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9999246340985485,
+        "scenario_1_recall": 0.8,
+        "scenario_2_recall": 0.8662790697674418,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9997588690960605,
+        "Scenario 1 - Data Exfiltration": 0.8648648648648649,
+        "Scenario 2 - Intellectual Property Theft": 0.916923076923077,
+        "Scenario 3 - IT Sabotage": 1.0
+      },
+      "confusion_matrix_4x4": [
+        [
+          66338,
+          1,
+          4,
+          0
+        ],
+        [
+          4,
+          16,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "rule": "4. Val Top-1.0% Alert Budget Threshold (val q=0.990)",
+      "details": {
+        "tuned_on": "val_quantile_0.990",
+        "threshold": 0.009346440434455854
+      },
+      "alert_volume": 765,
+      "alert_rate_pct": 1.1497016787147387,
+      "true_positives": 196,
+      "false_positives": 569,
+      "false_negatives": 0,
+      "true_negatives": 65774,
+      "binary_precision": 0.25620915032679736,
+      "binary_recall": 1.0,
+      "binary_f1": 0.40790842872008326,
+      "macro_f1": 0.5506926587937966,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9914233604148139,
+        "scenario_1_recall": 1.0,
+        "scenario_2_recall": 1.0,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9956932113202691,
+        "Scenario 1 - Data Exfiltration": 0.45454545454545453,
+        "Scenario 2 - Intellectual Property Theft": 0.4047058823529412,
+        "Scenario 3 - IT Sabotage": 0.34782608695652173
+      },
+      "confusion_matrix_4x4": [
+        [
+          65774,
+          48,
+          506,
+          15
+        ],
+        [
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          172,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "rule": "5. Val Top-0.5% Alert Budget Threshold (val q=0.995)",
+      "details": {
+        "tuned_on": "val_quantile_0.995",
+        "threshold": 0.03091234475374221
+      },
+      "alert_volume": 457,
+      "alert_rate_pct": 0.6868152512060596,
+      "true_positives": 194,
+      "false_positives": 263,
+      "false_negatives": 2,
+      "true_negatives": 66080,
+      "binary_precision": 0.424507658643326,
+      "binary_recall": 0.9897959183673469,
+      "binary_f1": 0.5941807044410413,
+      "macro_f1": 0.6834405414059103,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9960357535836486,
+        "scenario_1_recall": 0.95,
+        "scenario_2_recall": 0.9941860465116279,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.997998867283368,
+        "Scenario 1 - Data Exfiltration": 0.6440677966101694,
+        "Scenario 2 - Intellectual Property Theft": 0.5916955017301038,
+        "Scenario 3 - IT Sabotage": 0.5
+      },
+      "confusion_matrix_4x4": [
+        [
+          66080,
+          20,
+          235,
+          8
+        ],
+        [
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          171,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    }
+  ],
+  "exp2_chronological": [
+    {
+      "rule": "1. Standard Argmax (argmax_c P(c))",
+      "details": {
+        "tuned_on": "none"
+      },
+      "alert_volume": 163,
+      "alert_rate_pct": 0.25064969014777566,
+      "true_positives": 158,
+      "false_positives": 5,
+      "false_negatives": 10,
+      "true_negatives": 64858,
+      "binary_precision": 0.9693251533742331,
+      "binary_recall": 0.9404761904761905,
+      "binary_f1": 0.9546827794561934,
+      "macro_f1": 0.8521245504210216,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9999229144504571,
+        "scenario_1_recall": 0.7777777777777778,
+        "scenario_2_recall": 0.9426751592356688,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9998843761321504,
+        "Scenario 1 - Data Exfiltration": 0.7777777777777778,
+        "Scenario 2 - Intellectual Property Theft": 0.9641693811074918,
+        "Scenario 3 - IT Sabotage": 0.6666666666666666
+      },
+      "confusion_matrix_4x4": [
+        [
+          64858,
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          7,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          148,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "rule": "2. Val-Tuned Binary F1 Gate (1 - P0 >= t_bin)",
+      "details": {
+        "tuned_on": "val_binary_f1",
+        "threshold": 0.49999999999999994,
+        "val_binary_f1": 0.9602888086642599
+      },
+      "alert_volume": 163,
+      "alert_rate_pct": 0.25064969014777566,
+      "true_positives": 158,
+      "false_positives": 5,
+      "false_negatives": 10,
+      "true_negatives": 64858,
+      "binary_precision": 0.9693251533742331,
+      "binary_recall": 0.9404761904761905,
+      "binary_f1": 0.9546827794561934,
+      "macro_f1": 0.8521245504210216,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9999229144504571,
+        "scenario_1_recall": 0.7777777777777778,
+        "scenario_2_recall": 0.9426751592356688,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9998843761321504,
+        "Scenario 1 - Data Exfiltration": 0.7777777777777778,
+        "Scenario 2 - Intellectual Property Theft": 0.9641693811074918,
+        "Scenario 3 - IT Sabotage": 0.6666666666666666
+      },
+      "confusion_matrix_4x4": [
+        [
+          64858,
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          7,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          148,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "rule": "3. Val-Tuned Macro-F1 Gate (1 - P0 >= t_macro)",
+      "details": {
+        "tuned_on": "val_macro_f1",
+        "threshold": 0.32999999999999996,
+        "val_macro_f1": 0.9636025077697996
+      },
+      "alert_volume": 181,
+      "alert_rate_pct": 0.2783287970352601,
+      "true_positives": 161,
+      "false_positives": 20,
+      "false_negatives": 7,
+      "true_negatives": 64843,
+      "binary_precision": 0.8895027624309392,
+      "binary_recall": 0.9583333333333334,
+      "binary_f1": 0.9226361031518625,
+      "macro_f1": 0.8338498463797521,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9996916578018284,
+        "scenario_1_recall": 0.7777777777777778,
+        "scenario_2_recall": 0.9617834394904459,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9997918481570852,
+        "Scenario 1 - Data Exfiltration": 0.7368421052631579,
+        "Scenario 2 - Intellectual Property Theft": 0.9320987654320988,
+        "Scenario 3 - IT Sabotage": 0.6666666666666666
+      },
+      "confusion_matrix_4x4": [
+        [
+          64843,
+          3,
+          16,
+          1
+        ],
+        [
+          1,
+          7,
+          0,
+          1
+        ],
+        [
+          6,
+          0,
+          151,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "rule": "4. Val Top-1.0% Alert Budget Threshold (val q=0.990)",
+      "details": {
+        "tuned_on": "val_quantile_0.990",
+        "threshold": 0.010687396526336615
+      },
+      "alert_volume": 488,
+      "alert_rate_pct": 0.7504113422829113,
+      "true_positives": 168,
+      "false_positives": 320,
+      "false_negatives": 0,
+      "true_negatives": 64543,
+      "binary_precision": 0.3442622950819672,
+      "binary_recall": 1.0,
+      "binary_f1": 0.5121951219512195,
+      "macro_f1": 0.5362985775601883,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9950665248292555,
+        "scenario_1_recall": 0.8888888888888888,
+        "scenario_2_recall": 1.0,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9975271625736055,
+        "Scenario 1 - Data Exfiltration": 0.3333333333333333,
+        "Scenario 2 - Intellectual Property Theft": 0.5286195286195287,
+        "Scenario 3 - IT Sabotage": 0.2857142857142857
+      },
+      "confusion_matrix_4x4": [
+        [
+          64543,
+          31,
+          280,
+          9
+        ],
+        [
+          0,
+          8,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          157,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "rule": "5. Val Top-0.5% Alert Budget Threshold (val q=0.995)",
+      "details": {
+        "tuned_on": "val_quantile_0.995",
+        "threshold": 0.04856395840644681
+      },
+      "alert_volume": 256,
+      "alert_rate_pct": 0.3936584090664452,
+      "true_positives": 165,
+      "false_positives": 91,
+      "false_negatives": 3,
+      "true_negatives": 64772,
+      "binary_precision": 0.64453125,
+      "binary_recall": 0.9821428571428571,
+      "binary_f1": 0.7783018867924528,
+      "macro_f1": 0.69834273686968,
+      "scenario_detection_rates": {
+        "normal_specificity": 0.9985970429983195,
+        "scenario_1_recall": 0.8888888888888888,
+        "scenario_2_recall": 0.9808917197452229,
+        "scenario_3_recall": 1.0
+      },
+      "per_class_f1": {
+        "Normal": 0.9992749039633441,
+        "Scenario 1 - Data Exfiltration": 0.5517241379310345,
+        "Scenario 2 - Intellectual Property Theft": 0.7979274611398963,
+        "Scenario 3 - IT Sabotage": 0.4444444444444444
+      },
+      "confusion_matrix_4x4": [
+        [
+          64772,
+          12,
+          75,
+          4
+        ],
+        [
+          0,
+          8,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          154,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

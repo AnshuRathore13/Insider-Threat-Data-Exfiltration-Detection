@@ -1,0 +1,68 @@
+{
+  "exp1_user_disjoint": {
+    "a_weight_power": 1.0,
+    "b_weight_power": 0.5,
+    "a_best_iteration": 236,
+    "b_best_iteration": 179,
+    "a_normal_false_positives": 52,
+    "b_normal_false_positives": 8,
+    "normal_fps_eliminated_by_b": 46,
+    "proxy_counts_among_a_fps": {
+      "http_job_site_count": 45,
+      "http_leak_site_count": 0,
+      "http_keylogger_site_count": 0,
+      "http_upload_site_count": 0,
+      "job_browse_plus_usb_flag": 40
+    },
+    "proxy_counts_among_fps_eliminated_by_b": {
+      "http_job_site_count": 42,
+      "http_leak_site_count": 0,
+      "http_keylogger_site_count": 0,
+      "http_upload_site_count": 0,
+      "job_browse_plus_usb_flag": 38
+    },
+    "a_normal_fp_to_class": {
+      "1": 2,
+      "2": 46,
+      "3": 4
+    },
+    "b_normal_fp_to_class": {
+      "1": 1,
+      "2": 7,
+      "3": 0
+    }
+  },
+  "exp2_chronological": {
+    "a_weight_power": 1.0,
+    "b_weight_power": 0.5,
+    "a_best_iteration": 201,
+    "b_best_iteration": 198,
+    "a_normal_false_positives": 28,
+    "b_normal_false_positives": 5,
+    "normal_fps_eliminated_by_b": 24,
+    "proxy_counts_among_a_fps": {
+      "http_job_site_count": 11,
+      "http_leak_site_count": 0,
+      "http_keylogger_site_count": 0,
+      "http_upload_site_count": 1,
+      "job_browse_plus_usb_flag": 10
+    },
+    "proxy_counts_among_fps_eliminated_by_b": {
+      "http_job_site_count": 10,
+      "http_leak_site_count": 0,
+      "http_keylogger_site_count": 0,
+      "http_upload_site_count": 1,
+      "job_browse_plus_usb_flag": 9
+    },
+    "a_normal_fp_to_class": {
+      "1": 3,
+      "2": 23,
+      "3": 2
+    },
+    "b_normal_fp_to_class": {
+      "1": 2,
+      "2": 2,
+      "3": 1
+    }
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "experiment": "Experiment C - No Answer-Signature Features (61 features)",
+  "exp1_user_disjoint": {
+    "variant": "C_no_33_signatures",
+    "split": "Experiment 1: User-Disjoint",
+    "feature_count": 61,
+    "excluded_feature_count": 33,
+    "excluded_features": [
+      "http_job_site_count",
+      "http_leak_site_count",
+      "http_keylogger_site_count",
+      "http_upload_site_count",
+      "job_browse_plus_usb_flag",
+      "usb_plus_after_hours_flag",
+      "device_connect_without_file_copy_flag",
+      "file_exe_count",
+      "device_connect_count",
+      "device_disconnect_count",
+      "device_total_events",
+      "unique_device_pcs",
+      "first_device_hour",
+      "last_device_hour",
+      "after_hours_device_count",
+      "user_device_connect_zscore",
+      "user_usb_ratio_to_30d_mean",
+      "after_hours_logon_count",
+      "after_hours_logon_ratio",
+      "after_hours_file_count",
+      "after_hours_email_count",
+      "after_hours_http_count",
+      "after_hours_http_ratio",
+      "after_hours_total_events",
+      "after_hours_total_ratio",
+      "external_email_count",
+      "unique_external_email_domains",
+      "external_recipient_ratio",
+      "graph_new_pc_today_count",
+      "graph_new_usb_pc_today_count",
+      "graph_new_ext_domain_today_count",
+      "graph_new_http_domain_today_count",
+      "graph_new_http_domain_ratio"
+    ],
+    "weight_power_selected": 0.5,
+    "best_iteration": 249,
+    "val_selection_log": [
+      {
+        "weight_power": 0.5,
+        "val_macro_f1": 0.8556966187841587,
+        "best_iteration": 249,
+        "class_weights_summary": {
+          "0": 0.5007270000425111,
+          "1": 30.91948290442328,
+          "2": 9.844081745856409,
+          "3": 64.36403628321229
+        }
+      },
+      {
+        "weight_power": 1.0,
+        "val_macro_f1": 0.7797958335294379,
+        "best_iteration": 245,
+        "class_weights_summary": {
+          "0": 0.25072752857157266,
+          "1": 956.014423076923,
+          "2": 96.90594541910332,
+          "3": 4142.729166666666
+        }
+      }
+    ],
+    "val_binary_threshold": 0.625,
+    "val_binary_f1": 0.9503916449086162,
+    "metrics": {
+      "sample_count": 66539,
+      "accuracy": 0.9993537624551015,
+      "macro_precision": 0.9605047444782204,
+      "macro_recall": 0.7842684109257422,
+      "macro_f1": 0.8500221960925218,
+      "weighted_f1": 0.9993293414566808,
+      "multiclass_log_loss": 0.0019657159886074275,
+      "macro_ovr_roc_auc": 0.9998557325122768,
+      "confusion_matrix_4x4": [
+        [
+          66334,
+          2,
+          7,
+          0
+        ],
+        [
+          4,
+          16,
+          0,
+          0
+        ],
+        [
+          28,
+          0,
+          144,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "class_id": 0,
+          "precision": 0.9994877049180327,
+          "recall": 0.9998643413773872,
+          "f1": 0.9996759876724612,
+          "support": 66343,
+          "ovr_roc_auc": 0.9997159166939162,
+          "pr_auc": 0.9999991585227376
+        },
+        "Scenario 1 - Data Exfiltration": {
+          "class_id": 1,
+          "precision": 0.8888888888888888,
+          "recall": 0.8,
+          "f1": 0.8421052631578947,
+          "support": 20,
+          "ovr_roc_auc": 0.9999654234128595,
+          "pr_auc": 0.9077324167920144
+        },
+        "Scenario 2 - Intellectual Property Theft": {
+          "class_id": 2,
+          "precision": 0.9536423841059603,
+          "recall": 0.8372093023255814,
+          "f1": 0.891640866873065,
+          "support": 172,
+          "ovr_roc_auc": 0.9997491047841442,
+          "pr_auc": 0.9557333477443373
+        },
+        "Scenario 3 - IT Sabotage": {
+          "class_id": 3,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4,
+          "ovr_roc_auc": 0.9999924851581874,
+          "pr_auc": 0.9166666666666666
+        }
+      },
+      "derived_binary_threat_argmax": {
+        "precision": 0.9473684210526315,
+        "recall": 0.826530612244898,
+        "f1": 0.8828337874659401,
+        "roc_auc": 0.9997159166939164,
+        "pr_auc": 0.9506210739689978
+      },
+      "derived_binary_threat_tuned_threshold": {
+        "threshold": 0.625,
+        "precision": 0.9685534591194969,
+        "recall": 0.7857142857142857,
+        "f1": 0.8676056338028169
+      }
+    },
+    "precision_recall_at_k": [
+      {
+        "budget_ratio": 0.0025,
+        "budget_pct": 0.25,
+        "k": 166,
+        "tp_at_k": 159,
+        "fp_at_k": 7,
+        "precision_at_k": 0.9578313253012049,
+        "recall_at_k": 0.8112244897959183,
+        "f1_at_k": 0.8784530386740331,
+        "lift_at_k": 325.1690742562085,
+        "baseline_prevalence": 0.0029456409023279582,
+        "total_security_cost": 579200.0,
+        "net_savings": 2360800.0
+      },
+      {
+        "budget_ratio": 0.005,
+        "budget_pct": 0.5,
+        "k": 332,
+        "tp_at_k": 190,
+        "fp_at_k": 142,
+        "precision_at_k": 0.572289156626506,
+        "recall_at_k": 0.9693877551020408,
+        "f1_at_k": 0.7196969696969697,
+        "lift_at_k": 194.28340914679123,
+        "baseline_prevalence": 0.0029456409023279582,
+        "total_security_cost": 125600.0,
+        "net_savings": 2814400.0
+      },
+      {
+        "budget_ratio": 0.01,
+        "budget_pct": 1.0,
+        "k": 665,
+        "tp_at_k": 195,
+        "fp_at_k": 470,
+        "precision_at_k": 0.2932330827067669,
+        "recall_at_k": 0.9948979591836735,
+        "f1_at_k": 0.4529616724738676,
+        "lift_at_k": 99.54814331747735,
+        "baseline_prevalence": 0.0029456409023279582,
+        "total_security_cost": 67750.0,
+        "net_savings": 2872250.0
+      },
+      {
+        "budget_ratio": 0.02,
+        "budget_pct": 2.0,
+        "k": 1330,
+        "tp_at_k": 196,
+        "fp_at_k": 1134,
+        "precision_at_k": 0.14736842105263157,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.2568807339449541,
+        "lift_at_k": 50.02932330827067,
+        "baseline_prevalence": 0.0029456409023279582,
+        "total_security_cost": 86100.0,
+        "net_savings": 2853900.0
+      },
+      {
+        "budget_ratio": 0.05,
+        "budget_pct": 5.0,
+        "k": 3326,
+        "tp_at_k": 196,
+        "fp_at_k": 3130,
+        "precision_at_k": 0.058929645219482865,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.11130039750141964,
+        "lift_at_k": 20.00571256764883,
+        "baseline_prevalence": 0.0029456409023279582,
+        "total_security_cost": 185900.0,
+        "net_savings": 2754100.0
+      }
+    ],
+    "top_gain_features": [
+      {
+        "feature": "user_http_zscore",
+        "gain": 166.33248901367188
+      },
+      {
+        "feature": "unique_pcs_logged_on",
+        "gain": 129.00296020507812
+      },
+      {
+        "feature": "user_prior_30d_mean_device_connect",
+        "gain": 86.45030212402344
+      },
+      {
+        "feature": "user_logon_zscore",
+        "gain": 48.97705841064453
+      },
+      {
+        "feature": "logoff_count",
+        "gain": 47.65431594848633
+      },
+      {
+        "feature": "user_prior_30d_mean_logon",
+        "gain": 46.42305374145508
+      },
+      {
+        "feature": "logon_logoff_diff",
+        "gain": 34.31670379638672
+      },
+      {
+        "feature": "workday_span_hours",
+        "gain": 32.102230072021484
+      },
+      {
+        "feature": "user_prior_7d_device_connects",
+        "gain": 31.028261184692383
+      },
+      {
+        "feature": "graph_user_pc_degree",
+        "gain": 30.879594802856445
+      },
+      {
+        "feature": "graph_user_usb_pc_degree",
+        "gain": 28.028404235839844
+      },
+      {
+        "feature": "logon_count",
+        "gain": 23.768152236938477
+      },
+      {
+        "feature": "last_logoff_hour",
+        "gain": 22.65151596069336
+      },
+      {
+        "feature": "active_modalities_count",
+        "gain": 19.57191276550293
+      },
+      {
+        "feature": "user_prior_active_days",
+        "gain": 19.143285751342773
+      }
+    ],
+    "elapsed_s": 66.1
+  },
+  "exp2_chronological": {
+    "variant": "C_no_33_signatures",
+    "split": "Experiment 2: Chronological",
+    "feature_count": 61,
+    "excluded_feature_count": 33,
+    "excluded_features": [
+      "http_job_site_count",
+      "http_leak_site_count",
+      "http_keylogger_site_count",
+      "http_upload_site_count",
+      "job_browse_plus_usb_flag",
+      "usb_plus_after_hours_flag",
+      "device_connect_without_file_copy_flag",
+      "file_exe_count",
+      "device_connect_count",
+      "device_disconnect_count",
+      "device_total_events",
+      "unique_device_pcs",
+      "first_device_hour",
+      "last_device_hour",
+      "after_hours_device_count",
+      "user_device_connect_zscore",
+      "user_usb_ratio_to_30d_mean",
+      "after_hours_logon_count",
+      "after_hours_logon_ratio",
+      "after_hours_file_count",
+      "after_hours_email_count",
+      "after_hours_http_count",
+      "after_hours_http_ratio",
+      "after_hours_total_events",
+      "after_hours_total_ratio",
+      "external_email_count",
+      "unique_external_email_domains",
+      "external_recipient_ratio",
+      "graph_new_pc_today_count",
+      "graph_new_usb_pc_today_count",
+      "graph_new_ext_domain_today_count",
+      "graph_new_http_domain_today_count",
+      "graph_new_http_domain_ratio"
+    ],
+    "weight_power_selected": 0.5,
+    "best_iteration": 210,
+    "val_selection_log": [
+      {
+        "weight_power": 0.5,
+        "val_macro_f1": 0.9506628912245217,
+        "best_iteration": 210,
+        "class_weights_summary": {
+          "0": 0.5007254058391285,
+          "1": 29.840330301456113,
+          "2": 9.91241819551408,
+          "3": 59.68066060291223
+        }
+      },
+      {
+        "weight_power": 1.0,
+        "val_macro_f1": 0.3456242379201534,
+        "best_iteration": 0,
+        "class_weights_summary": {
+          "0": 0.2507259320527597,
+          "1": 890.4453125,
+          "2": 98.25603448275865,
+          "3": 3561.78125
+        }
+      }
+    ],
+    "val_binary_threshold": 0.49999999999999994,
+    "val_binary_f1": 0.9399293286219081,
+    "metrics": {
+      "sample_count": 65031,
+      "accuracy": 0.9995233042702711,
+      "macro_precision": 0.919854457673912,
+      "macro_recall": 0.803451500570875,
+      "macro_f1": 0.840738867507531,
+      "weighted_f1": 0.9995244804154526,
+      "multiclass_log_loss": 0.0015631174359123491,
+      "macro_ovr_roc_auc": 0.999945221527267,
+      "confusion_matrix_4x4": [
+        [
+          64845,
+          2,
+          16,
+          0
+        ],
+        [
+          2,
+          7,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          147,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "class_id": 0,
+          "precision": 0.9997995621203244,
+          "recall": 0.9997224920216456,
+          "f1": 0.99976102558568,
+          "support": 64863,
+          "ovr_roc_auc": 0.9998983204894125,
+          "pr_auc": 0.9999997365290375
+        },
+        "Scenario 1 - Data Exfiltration": {
+          "class_id": 1,
+          "precision": 0.7777777777777778,
+          "recall": 0.7777777777777778,
+          "f1": 0.7777777777777778,
+          "support": 9,
+          "ovr_roc_auc": 0.9999658235332315,
+          "pr_auc": 0.8918518518518519
+        },
+        "Scenario 2 - Intellectual Property Theft": {
+          "class_id": 2,
+          "precision": 0.901840490797546,
+          "recall": 0.9363057324840764,
+          "f1": 0.91875,
+          "support": 157,
+          "ovr_roc_auc": 0.9999167420864237,
+          "pr_auc": 0.9742613892393938
+        },
+        "Scenario 3 - IT Sabotage": {
+          "class_id": 3,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2,
+          "ovr_roc_auc": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      "derived_binary_threat_argmax": {
+        "precision": 0.8959537572254336,
+        "recall": 0.9226190476190477,
+        "f1": 0.9090909090909091,
+        "roc_auc": 0.9998983204894125,
+        "pr_auc": 0.9708114556704
+      },
+      "derived_binary_threat_tuned_threshold": {
+        "threshold": 0.49999999999999994,
+        "precision": 0.8959537572254336,
+        "recall": 0.9226190476190477,
+        "f1": 0.9090909090909091
+      }
+    },
+    "precision_recall_at_k": [
+      {
+        "budget_ratio": 0.0025,
+        "budget_pct": 0.25,
+        "k": 162,
+        "tp_at_k": 152,
+        "fp_at_k": 10,
+        "precision_at_k": 0.9382716049382716,
+        "recall_at_k": 0.9047619047619048,
+        "f1_at_k": 0.9212121212121211,
+        "lift_at_k": 363.194885361552,
+        "baseline_prevalence": 0.002583383309498547,
+        "total_security_cost": 263300.0,
+        "net_savings": 2256700.0
+      },
+      {
+        "budget_ratio": 0.005,
+        "budget_pct": 0.5,
+        "k": 325,
+        "tp_at_k": 167,
+        "fp_at_k": 158,
+        "precision_at_k": 0.5138461538461538,
+        "recall_at_k": 0.9940476190476191,
+        "f1_at_k": 0.6774847870182557,
+        "lift_at_k": 198.90434065934065,
+        "baseline_prevalence": 0.002583383309498547,
+        "total_security_cost": 47950.0,
+        "net_savings": 2472050.0
+      },
+      {
+        "budget_ratio": 0.01,
+        "budget_pct": 1.0,
+        "k": 650,
+        "tp_at_k": 168,
+        "fp_at_k": 482,
+        "precision_at_k": 0.25846153846153846,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.41075794621026895,
+        "lift_at_k": 100.0476923076923,
+        "baseline_prevalence": 0.002583383309498547,
+        "total_security_cost": 49300.0,
+        "net_savings": 2470700.0
+      },
+      {
+        "budget_ratio": 0.02,
+        "budget_pct": 2.0,
+        "k": 1300,
+        "tp_at_k": 168,
+        "fp_at_k": 1132,
+        "precision_at_k": 0.12923076923076923,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.22888283378746593,
+        "lift_at_k": 50.02384615384615,
+        "baseline_prevalence": 0.002583383309498547,
+        "total_security_cost": 81800.0,
+        "net_savings": 2438200.0
+      },
+      {
+        "budget_ratio": 0.05,
+        "budget_pct": 5.0,
+        "k": 3251,
+        "tp_at_k": 168,
+        "fp_at_k": 3083,
+        "precision_at_k": 0.05167640725930483,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.09827434922491957,
+        "lift_at_k": 20.003383574284836,
+        "baseline_prevalence": 0.002583383309498547,
+        "total_security_cost": 179350.0,
+        "net_savings": 2340650.0
+      }
+    ],
+    "top_gain_features": [
+      {
+        "feature": "user_http_zscore",
+        "gain": 199.828125
+      },
+      {
+        "feature": "user_prior_30d_mean_device_connect",
+        "gain": 96.66964721679688
+      },
+      {
+        "feature": "unique_pcs_logged_on",
+        "gain": 90.81009674072266
+      },
+      {
+        "feature": "graph_user_pc_degree",
+        "gain": 86.11605834960938
+      },
+      {
+        "feature": "graph_user_usb_pc_degree",
+        "gain": 71.78764343261719
+      },
+      {
+        "feature": "user_logon_zscore",
+        "gain": 44.89039611816406
+      },
+      {
+        "feature": "user_prior_30d_mean_file_copy",
+        "gain": 43.1190071105957
+      },
+      {
+        "feature": "user_prior_active_days",
+        "gain": 39.750362396240234
+      },
+      {
+        "feature": "logon_logoff_diff",
+        "gain": 35.80175018310547
+      },
+      {
+        "feature": "user_prior_7d_device_connects",
+        "gain": 33.458106994628906
+      },
+      {
+        "feature": "active_modalities_count",
+        "gain": 31.4121036529541
+      },
+      {
+        "feature": "logoff_count",
+        "gain": 30.088808059692383
+      },
+      {
+        "feature": "logon_count",
+        "gain": 26.828685760498047
+      },
+      {
+        "feature": "graph_user_ext_domain_degree",
+        "gain": 26.631664276123047
+      },
+      {
+        "feature": "user_prior_30d_mean_logon",
+        "gain": 21.054948806762695
+      }
+    ],
+    "elapsed_s": 35.8
+  }
+}

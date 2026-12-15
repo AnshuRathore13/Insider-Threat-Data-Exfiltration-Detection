@@ -1,0 +1,24 @@
+{
+  "policy": "Policy B (insider_user with >= 1 official answer-key event on calendar date)",
+  "total_user_days": 330452,
+  "normal_user_days": 329486,
+  "malicious_user_days": 966,
+  "malicious_prevalence_pct": 0.2923,
+  "class_distribution": {
+    "Normal": 329486,
+    "Scenario 1 - Data Exfiltration": 85,
+    "Scenario 2 - Intellectual Property Theft": 861,
+    "Scenario 3 - IT Sabotage": 20
+  },
+  "class_distribution_by_id": {
+    "0": 329486,
+    "1": 85,
+    "2": 861,
+    "3": 20
+  },
+  "unique_malicious_users_policy_b": 70,
+  "policy_b_plus_masquerade_victim_days": 10,
+  "policy_b_plus_total_positive_days": 976,
+  "total_answer_events_parsed": 7323,
+  "scenario_conflicts_detected": 0
+}

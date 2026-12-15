@@ -1,0 +1,27 @@
+{
+  "feature_count": 94,
+  "total_user_days": 330452,
+  "xgboost_objective": "multi:softprob",
+  "num_class": 4,
+  "random_state": 42,
+  "isolation_forest": {
+    "n_estimators": 120,
+    "max_samples": 512,
+    "normal_only_fit": true
+  },
+  "exp1_split": {
+    "protocol": "Experiment 1: Scenario-Stratified User-Disjoint Split",
+    "train_users": 600,
+    "val_users": 200,
+    "test_users": 200,
+    "disjoint_verified": true,
+    "excluded_users": 0
+  },
+  "exp2_split": {
+    "protocol": "Experiment 2: Strict Chronological Split",
+    "train_range": "2010-01-02 -> 2010-11-30",
+    "val_range": "2010-12-01 -> 2011-01-31",
+    "test_range": "2011-02-01 -> 2011-05-17",
+    "temporal_order_verified": true
+  }
+}

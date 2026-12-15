@@ -1,0 +1,2183 @@
+{
+  "dataset": "CMU-CERT r4.2",
+  "prediction_unit": "(user_id, calendar_date)",
+  "primary_target_policy": "Policy B",
+  "scenario_3_statistical_limitation": "Scenario 3 contains only 20 positive user-days across 10 users in the entire dataset (2-6 test samples per split), yielding wide precision/recall variance on Scenario 3 alone.",
+  "experiment_1_user_disjoint": {
+    "split_info": {
+      "protocol": "Experiment 1: Scenario-Stratified User-Disjoint Split",
+      "train_users": 600,
+      "val_users": 200,
+      "test_users": 200,
+      "disjoint_verified": true,
+      "excluded_users": 0
+    },
+    "partition_class_counts": {
+      "train": {
+        "0": 198274,
+        "1": 52,
+        "2": 513,
+        "3": 12
+      },
+      "val": {
+        "0": 64869,
+        "1": 13,
+        "2": 176,
+        "3": 4
+      },
+      "test": {
+        "0": 66343,
+        "1": 20,
+        "2": 172,
+        "3": 4
+      }
+    },
+    "xgboost_config": {
+      "weight_power": 1.0,
+      "class_weights_summary": {
+        "0": 0.25072752857157266,
+        "1": 956.014423076923,
+        "2": 96.90594541910332,
+        "3": 4142.729166666666
+      },
+      "best_iteration": 236
+    },
+    "xgboost_multiclass_metrics": {
+      "sample_count": 66539,
+      "accuracy": 0.9990531868528232,
+      "macro_precision": 0.7938808288858855,
+      "macro_recall": 0.9506761416794818,
+      "macro_f1": 0.8491563324944121,
+      "weighted_f1": 0.9991024615858692,
+      "multiclass_log_loss": 0.00207543104221964,
+      "macro_ovr_roc_auc": 0.9999240645934755,
+      "confusion_matrix_4x4": [
+        [
+          66291,
+          2,
+          46,
+          4
+        ],
+        [
+          3,
+          17,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          164,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "class_id": 0,
+          "precision": 0.9998340924858978,
+          "recall": 0.999216194624904,
+          "f1": 0.9995250480606129,
+          "support": 66343,
+          "ovr_roc_auc": 0.9998396551994627,
+          "pr_auc": 0.9999995256439667
+        },
+        "Scenario 1 - Data Exfiltration": {
+          "class_id": 1,
+          "precision": 0.8947368421052632,
+          "recall": 0.85,
+          "f1": 0.8717948717948718,
+          "support": 20,
+          "ovr_roc_auc": 0.9999729400622379,
+          "pr_auc": 0.9538333333333335
+        },
+        "Scenario 2 - Intellectual Property Theft": {
+          "class_id": 2,
+          "precision": 0.780952380952381,
+          "recall": 0.9534883720930233,
+          "f1": 0.8586387434554974,
+          "support": 172,
+          "ovr_roc_auc": 0.999883663112201,
+          "pr_auc": 0.9730459257028233
+        },
+        "Scenario 3 - IT Sabotage": {
+          "class_id": 3,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 4,
+          "ovr_roc_auc": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      "derived_binary_threat_argmax": {
+        "precision": 0.7805907172995781,
+        "recall": 0.9438775510204082,
+        "f1": 0.8545034642032333,
+        "roc_auc": 0.9998396551994627,
+        "pr_auc": 0.969559125235538
+      },
+      "derived_binary_threat_tuned_threshold": {
+        "threshold": 0.7,
+        "precision": 0.9278350515463918,
+        "recall": 0.9183673469387755,
+        "f1": 0.9230769230769231
+      }
+    },
+    "isolation_forest_binary_metrics": {
+      "operational_threshold": 0.46797077875019355,
+      "precision": 0.018343195266272188,
+      "recall": 0.7908163265306123,
+      "f1": 0.03585473051121906,
+      "roc_auc": 0.9070171652761914,
+      "pr_auc": 0.015336919215173815
+    },
+    "ensemble_binary_metrics": {
+      "xgb_weight": 0.95,
+      "iso_norm_bounds": [
+        0.3410295306102401,
+        0.5833907992352372
+      ],
+      "operational_threshold": 0.675,
+      "precision": 0.9278350515463918,
+      "recall": 0.9183673469387755,
+      "f1": 0.9230769230769231,
+      "roc_auc": 0.9987372366307813,
+      "pr_auc": 0.9658499977218398
+    },
+    "precision_at_k_comparison": {
+      "XGBoost": [
+        {
+          "budget_ratio": 0.0025,
+          "budget_pct": 0.25,
+          "k": 166,
+          "tp_at_k": 165,
+          "fp_at_k": 1,
+          "precision_at_k": 0.9939759036144579,
+          "recall_at_k": 0.8418367346938775,
+          "f1_at_k": 0.9116022099447514,
+          "lift_at_k": 337.4396053602164,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 489800.0,
+          "net_savings": 2450200.0
+        },
+        {
+          "budget_ratio": 0.005,
+          "budget_pct": 0.5,
+          "k": 332,
+          "tp_at_k": 189,
+          "fp_at_k": 143,
+          "precision_at_k": 0.5692771084337349,
+          "recall_at_k": 0.9642857142857143,
+          "f1_at_k": 0.7159090909090908,
+          "lift_at_k": 193.2608648881239,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 140500.0,
+          "net_savings": 2799500.0
+        },
+        {
+          "budget_ratio": 0.01,
+          "budget_pct": 1.0,
+          "k": 665,
+          "tp_at_k": 196,
+          "fp_at_k": 469,
+          "precision_at_k": 0.29473684210526313,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.4552845528455284,
+          "lift_at_k": 100.05864661654134,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 52850.0,
+          "net_savings": 2887150.0
+        },
+        {
+          "budget_ratio": 0.02,
+          "budget_pct": 2.0,
+          "k": 1330,
+          "tp_at_k": 196,
+          "fp_at_k": 1134,
+          "precision_at_k": 0.14736842105263157,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.2568807339449541,
+          "lift_at_k": 50.02932330827067,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 86100.0,
+          "net_savings": 2853900.0
+        },
+        {
+          "budget_ratio": 0.05,
+          "budget_pct": 5.0,
+          "k": 3326,
+          "tp_at_k": 196,
+          "fp_at_k": 3130,
+          "precision_at_k": 0.058929645219482865,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.11130039750141964,
+          "lift_at_k": 20.00571256764883,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 185900.0,
+          "net_savings": 2754100.0
+        }
+      ],
+      "Dual-Layer Ensemble": [
+        {
+          "budget_ratio": 0.0025,
+          "budget_pct": 0.25,
+          "k": 166,
+          "tp_at_k": 165,
+          "fp_at_k": 1,
+          "precision_at_k": 0.9939759036144579,
+          "recall_at_k": 0.8418367346938775,
+          "f1_at_k": 0.9116022099447514,
+          "lift_at_k": 337.4396053602164,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 489800.0,
+          "net_savings": 2450200.0
+        },
+        {
+          "budget_ratio": 0.005,
+          "budget_pct": 0.5,
+          "k": 332,
+          "tp_at_k": 189,
+          "fp_at_k": 143,
+          "precision_at_k": 0.5692771084337349,
+          "recall_at_k": 0.9642857142857143,
+          "f1_at_k": 0.7159090909090908,
+          "lift_at_k": 193.2608648881239,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 140500.0,
+          "net_savings": 2799500.0
+        },
+        {
+          "budget_ratio": 0.01,
+          "budget_pct": 1.0,
+          "k": 665,
+          "tp_at_k": 194,
+          "fp_at_k": 471,
+          "precision_at_k": 0.29172932330827067,
+          "recall_at_k": 0.9897959183673469,
+          "f1_at_k": 0.45063879210220675,
+          "lift_at_k": 99.03764001841337,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 82650.0,
+          "net_savings": 2857350.0
+        },
+        {
+          "budget_ratio": 0.02,
+          "budget_pct": 2.0,
+          "k": 1330,
+          "tp_at_k": 194,
+          "fp_at_k": 1136,
+          "precision_at_k": 0.14586466165413534,
+          "recall_at_k": 0.9897959183673469,
+          "f1_at_k": 0.25425950196592395,
+          "lift_at_k": 49.518820009206685,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 115900.0,
+          "net_savings": 2824100.0
+        },
+        {
+          "budget_ratio": 0.05,
+          "budget_pct": 5.0,
+          "k": 3326,
+          "tp_at_k": 195,
+          "fp_at_k": 3131,
+          "precision_at_k": 0.05862898376428142,
+          "recall_at_k": 0.9948979591836735,
+          "f1_at_k": 0.11073253833049403,
+          "lift_at_k": 19.903642605568987,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 200800.0,
+          "net_savings": 2739200.0
+        }
+      ],
+      "Isolation Forest": [
+        {
+          "budget_ratio": 0.0025,
+          "budget_pct": 0.25,
+          "k": 166,
+          "tp_at_k": 1,
+          "fp_at_k": 165,
+          "precision_at_k": 0.006024096385542169,
+          "recall_at_k": 0.00510204081632653,
+          "f1_at_k": 0.0055248618784530384,
+          "lift_at_k": 2.0450885173346447,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 2933400.0,
+          "net_savings": 6600.0
+        },
+        {
+          "budget_ratio": 0.005,
+          "budget_pct": 0.5,
+          "k": 332,
+          "tp_at_k": 3,
+          "fp_at_k": 329,
+          "precision_at_k": 0.009036144578313253,
+          "recall_at_k": 0.015306122448979591,
+          "f1_at_k": 0.011363636363636364,
+          "lift_at_k": 3.067632776001967,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 2911900.0,
+          "net_savings": 28100.0
+        },
+        {
+          "budget_ratio": 0.01,
+          "budget_pct": 1.0,
+          "k": 665,
+          "tp_at_k": 3,
+          "fp_at_k": 662,
+          "precision_at_k": 0.004511278195488722,
+          "recall_at_k": 0.015306122448979591,
+          "f1_at_k": 0.006968641114982579,
+          "lift_at_k": 1.5315098971919594,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 2928550.0,
+          "net_savings": 11450.0
+        },
+        {
+          "budget_ratio": 0.02,
+          "budget_pct": 2.0,
+          "k": 1330,
+          "tp_at_k": 7,
+          "fp_at_k": 1323,
+          "precision_at_k": 0.005263157894736842,
+          "recall_at_k": 0.03571428571428571,
+          "f1_at_k": 0.009174311926605503,
+          "lift_at_k": 1.7867615467239526,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 2902200.0,
+          "net_savings": 37800.0
+        },
+        {
+          "budget_ratio": 0.05,
+          "budget_pct": 5.0,
+          "k": 3326,
+          "tp_at_k": 42,
+          "fp_at_k": 3284,
+          "precision_at_k": 0.012627781118460614,
+          "recall_at_k": 0.21428571428571427,
+          "f1_at_k": 0.023850085178875643,
+          "lift_at_k": 4.28693840735332,
+          "baseline_prevalence": 0.0029456409023279582,
+          "total_security_cost": 2480500.0,
+          "net_savings": 459500.0
+        }
+      ]
+    },
+    "policy_b_plus_sensitivity": {
+      "policy_b_positives_in_test": 196,
+      "policy_b_plus_positives_in_test": 196,
+      "xgb_pr_auc_policy_b": 0.969559125235538,
+      "xgb_pr_auc_policy_b_plus": 0.969559125235538,
+      "xgb_precision_at_1pct_policy_b": 0.29473684210526313,
+      "xgb_precision_at_1pct_policy_b_plus": 0.29473684210526313
+    },
+    "shap_verification": {
+      "max_abs_diff_overall": 4.804830496141221e-06,
+      "per_class_max_abs_diff": {
+        "Normal": 4.804830496141221e-06,
+        "Scenario 1 - Data Exfiltration": 3.2596653909422457e-06,
+        "Scenario 2 - Intellectual Property Theft": 2.6898051146417856e-06,
+        "Scenario 3 - IT Sabotage": 2.813030732795596e-06
+      },
+      "passed": true
+    },
+    "shap_global_top15": [
+      {
+        "feature": "user_prior_30d_mean_device_connect",
+        "mean_abs_shap_overall": 0.8774757015485395,
+        "mean_abs_shap_normal": 0.11238462193429258,
+        "mean_abs_shap_scenario_1": 0.6292645566729215,
+        "mean_abs_shap_scenario_2": 2.7462297769920423,
+        "mean_abs_shap_scenario_3": 0.022023850594901476
+      },
+      {
+        "feature": "logoff_count",
+        "mean_abs_shap_overall": 0.7286640863368911,
+        "mean_abs_shap_normal": 0.28254539551354285,
+        "mean_abs_shap_scenario_1": 0.1770632398746236,
+        "mean_abs_shap_scenario_2": 0.010782069240043662,
+        "mean_abs_shap_scenario_3": 2.444265640719354
+      },
+      {
+        "feature": "http_leak_site_count",
+        "mean_abs_shap_overall": 0.6139544818292771,
+        "mean_abs_shap_normal": 0.03224473258270399,
+        "mean_abs_shap_scenario_1": 2.42262827682389,
+        "mean_abs_shap_scenario_2": 0.0003302181756371499,
+        "mean_abs_shap_scenario_3": 0.0006146997348778502
+      },
+      {
+        "feature": "user_http_zscore",
+        "mean_abs_shap_overall": 0.5227385371171827,
+        "mean_abs_shap_normal": 1.1498397542914212,
+        "mean_abs_shap_scenario_1": 0.31377605950177956,
+        "mean_abs_shap_scenario_2": 0.6263587375883792,
+        "mean_abs_shap_scenario_3": 0.000979597087150584
+      },
+      {
+        "feature": "after_hours_http_ratio",
+        "mean_abs_shap_overall": 0.42751965405011866,
+        "mean_abs_shap_normal": 0.10836291168751185,
+        "mean_abs_shap_scenario_1": 0.027621677737413263,
+        "mean_abs_shap_scenario_2": 0.015798311600886846,
+        "mean_abs_shap_scenario_3": 1.5582957151746626
+      },
+      {
+        "feature": "graph_user_pc_degree",
+        "mean_abs_shap_overall": 0.3337954902821695,
+        "mean_abs_shap_normal": 0.03838851437770728,
+        "mean_abs_shap_scenario_1": 0.004829277551559544,
+        "mean_abs_shap_scenario_2": 0.10382043230378425,
+        "mean_abs_shap_scenario_3": 1.188143736895627
+      },
+      {
+        "feature": "user_prior_7d_device_connects",
+        "mean_abs_shap_overall": 0.33371272684363873,
+        "mean_abs_shap_normal": 0.7624740105458533,
+        "mean_abs_shap_scenario_1": 0.5292891875407362,
+        "mean_abs_shap_scenario_2": 0.04269531067529627,
+        "mean_abs_shap_scenario_3": 0.00039239861266934507
+      },
+      {
+        "feature": "http_request_count",
+        "mean_abs_shap_overall": 0.3020427627189512,
+        "mean_abs_shap_normal": 0.6639774938850479,
+        "mean_abs_shap_scenario_1": 0.0744438408984518,
+        "mean_abs_shap_scenario_2": 0.46952674594049365,
+        "mean_abs_shap_scenario_3": 0.00022297015181156732
+      },
+      {
+        "feature": "user_prior_30d_mean_file_copy",
+        "mean_abs_shap_overall": 0.29843981001947,
+        "mean_abs_shap_normal": 0.10118280233179174,
+        "mean_abs_shap_scenario_1": 0.33788662377460094,
+        "mean_abs_shap_scenario_2": 0.7511496524919289,
+        "mean_abs_shap_scenario_3": 0.0035401614795584724
+      },
+      {
+        "feature": "user_prior_active_days",
+        "mean_abs_shap_overall": 0.2125028979630891,
+        "mean_abs_shap_normal": 0.4784057234803283,
+        "mean_abs_shap_scenario_1": 0.037141157941619325,
+        "mean_abs_shap_scenario_2": 0.32472878227856106,
+        "mean_abs_shap_scenario_3": 0.00973592815184781
+      },
+      {
+        "feature": "user_prior_ever_used_usb",
+        "mean_abs_shap_overall": 0.2118597203575775,
+        "mean_abs_shap_normal": 0.6339204904825588,
+        "mean_abs_shap_scenario_1": 0.21351839094775113,
+        "mean_abs_shap_scenario_2": 0.0,
+        "mean_abs_shap_scenario_3": 0.0
+      },
+      {
+        "feature": "user_device_connect_zscore",
+        "mean_abs_shap_overall": 0.20757973835938964,
+        "mean_abs_shap_normal": 0.06801971315783403,
+        "mean_abs_shap_scenario_1": 0.5888971387345112,
+        "mean_abs_shap_scenario_2": 0.055613343432913215,
+        "mean_abs_shap_scenario_3": 0.11778875811230004
+      },
+      {
+        "feature": "after_hours_http_count",
+        "mean_abs_shap_overall": 0.20699904899429897,
+        "mean_abs_shap_normal": 0.06690475812414531,
+        "mean_abs_shap_scenario_1": 0.018200204240379977,
+        "mean_abs_shap_scenario_2": 0.003387758026745829,
+        "mean_abs_shap_scenario_3": 0.7395034755859248
+      },
+      {
+        "feature": "logon_logoff_diff",
+        "mean_abs_shap_overall": 0.1777384410477313,
+        "mean_abs_shap_normal": 0.0454802544515347,
+        "mean_abs_shap_scenario_1": 0.6643258214096376,
+        "mean_abs_shap_scenario_2": 0.0011476883297528845,
+        "mean_abs_shap_scenario_3": 0.0
+      },
+      {
+        "feature": "user_email_zscore",
+        "mean_abs_shap_overall": 0.14720533047362194,
+        "mean_abs_shap_normal": 0.30688371619059635,
+        "mean_abs_shap_scenario_1": 0.022066511536426067,
+        "mean_abs_shap_scenario_2": 0.2504709973832947,
+        "mean_abs_shap_scenario_3": 0.009400096784170664
+      }
+    ],
+    "shap_class_specific_top10": {
+      "Normal": [
+        {
+          "feature": "user_http_zscore",
+          "mean_abs_shap": 1.1498397542914212,
+          "mean_signed_shap": 0.8924535517343313
+        },
+        {
+          "feature": "user_prior_7d_device_connects",
+          "mean_abs_shap": 0.7624740105458533,
+          "mean_signed_shap": 0.6101632989380901
+        },
+        {
+          "feature": "http_request_count",
+          "mean_abs_shap": 0.6639774938850479,
+          "mean_signed_shap": 0.3402875513128538
+        },
+        {
+          "feature": "user_prior_ever_used_usb",
+          "mean_abs_shap": 0.6339204904825588,
+          "mean_signed_shap": 0.489275754126012
+        },
+        {
+          "feature": "user_prior_active_days",
+          "mean_abs_shap": 0.4784057234803283,
+          "mean_signed_shap": 0.4495107367325081
+        },
+        {
+          "feature": "user_email_zscore",
+          "mean_abs_shap": 0.30688371619059635,
+          "mean_signed_shap": 0.22648202223619582
+        },
+        {
+          "feature": "logoff_count",
+          "mean_abs_shap": 0.28254539551354285,
+          "mean_signed_shap": 0.23464049959392866
+        },
+        {
+          "feature": "user_prior_30d_mean_http",
+          "mean_abs_shap": 0.19736483774233599,
+          "mean_signed_shap": 0.019428663598290624
+        },
+        {
+          "feature": "device_disconnect_count",
+          "mean_abs_shap": 0.17868952577363165,
+          "mean_signed_shap": 0.12868821491053445
+        },
+        {
+          "feature": "user_usb_ratio_to_30d_mean",
+          "mean_abs_shap": 0.14691666976596404,
+          "mean_signed_shap": 0.11172211968401469
+        }
+      ],
+      "Scenario 1 - Data Exfiltration": [
+        {
+          "feature": "http_leak_site_count",
+          "mean_abs_shap": 2.42262827682389,
+          "mean_signed_shap": -2.3540366209313848
+        },
+        {
+          "feature": "logon_logoff_diff",
+          "mean_abs_shap": 0.6643258214096376,
+          "mean_signed_shap": -0.6559357499256067
+        },
+        {
+          "feature": "user_prior_30d_mean_device_connect",
+          "mean_abs_shap": 0.6292645566729215,
+          "mean_signed_shap": -0.18180211639523683
+        },
+        {
+          "feature": "user_device_connect_zscore",
+          "mean_abs_shap": 0.5888971387345112,
+          "mean_signed_shap": -0.5796158395995018
+        },
+        {
+          "feature": "user_prior_7d_device_connects",
+          "mean_abs_shap": 0.5292891875407362,
+          "mean_signed_shap": -0.4828214188435741
+        },
+        {
+          "feature": "user_prior_30d_mean_file_copy",
+          "mean_abs_shap": 0.33788662377460094,
+          "mean_signed_shap": -0.32476462939988515
+        },
+        {
+          "feature": "user_http_zscore",
+          "mean_abs_shap": 0.31377605950177956,
+          "mean_signed_shap": -0.30672318700048795
+        },
+        {
+          "feature": "user_logon_zscore",
+          "mean_abs_shap": 0.2847650259299147,
+          "mean_signed_shap": -0.2673184983602425
+        },
+        {
+          "feature": "user_prior_ever_used_usb",
+          "mean_abs_shap": 0.21351839094775113,
+          "mean_signed_shap": -0.19870822152464157
+        },
+        {
+          "feature": "mean_email_bytes",
+          "mean_abs_shap": 0.19419463285440525,
+          "mean_signed_shap": -0.1579489416264216
+        }
+      ],
+      "Scenario 2 - Intellectual Property Theft": [
+        {
+          "feature": "user_prior_30d_mean_device_connect",
+          "mean_abs_shap": 2.7462297769920423,
+          "mean_signed_shap": -2.2578860075694567
+        },
+        {
+          "feature": "user_prior_30d_mean_file_copy",
+          "mean_abs_shap": 0.7511496524919289,
+          "mean_signed_shap": -0.6498230689361371
+        },
+        {
+          "feature": "user_http_zscore",
+          "mean_abs_shap": 0.6263587375883792,
+          "mean_signed_shap": -0.49475252769164774
+        },
+        {
+          "feature": "http_request_count",
+          "mean_abs_shap": 0.46952674594049365,
+          "mean_signed_shap": -0.3107474729028746
+        },
+        {
+          "feature": "http_job_site_count",
+          "mean_abs_shap": 0.35402354963019905,
+          "mean_signed_shap": -0.21126461659623494
+        },
+        {
+          "feature": "user_prior_active_days",
+          "mean_abs_shap": 0.32472878227856106,
+          "mean_signed_shap": -0.2770109043951854
+        },
+        {
+          "feature": "user_prior_30d_mean_logon",
+          "mean_abs_shap": 0.2891219445657626,
+          "mean_signed_shap": -0.16732955811053338
+        },
+        {
+          "feature": "user_email_zscore",
+          "mean_abs_shap": 0.2504709973832947,
+          "mean_signed_shap": -0.20220519140683485
+        },
+        {
+          "feature": "user_usb_ratio_to_30d_mean",
+          "mean_abs_shap": 0.1478486706341067,
+          "mean_signed_shap": -0.10163464297219912
+        },
+        {
+          "feature": "user_prior_30d_mean_after_hours",
+          "mean_abs_shap": 0.1338219381447395,
+          "mean_signed_shap": -0.1171502771624813
+        }
+      ],
+      "Scenario 3 - IT Sabotage": [
+        {
+          "feature": "logoff_count",
+          "mean_abs_shap": 2.444265640719354,
+          "mean_signed_shap": -2.4085694870715324
+        },
+        {
+          "feature": "after_hours_http_ratio",
+          "mean_abs_shap": 1.5582957151746626,
+          "mean_signed_shap": -1.54583026028241
+        },
+        {
+          "feature": "graph_user_pc_degree",
+          "mean_abs_shap": 1.188143736895627,
+          "mean_signed_shap": -1.1798632491037293
+        },
+        {
+          "feature": "after_hours_http_count",
+          "mean_abs_shap": 0.7395034755859248,
+          "mean_signed_shap": -0.7350146067812375
+        },
+        {
+          "feature": "day_of_week",
+          "mean_abs_shap": 0.4457702277268308,
+          "mean_signed_shap": -0.4323181139701806
+        },
+        {
+          "feature": "unique_pcs_logged_on",
+          "mean_abs_shap": 0.19196618348912775,
+          "mean_signed_shap": -0.1873429186354759
+        },
+        {
+          "feature": "total_email_bytes",
+          "mean_abs_shap": 0.15337982051660382,
+          "mean_signed_shap": -0.11306320447806346
+        },
+        {
+          "feature": "unique_http_domains",
+          "mean_abs_shap": 0.13317915739941352,
+          "mean_signed_shap": -0.13078554227615868
+        },
+        {
+          "feature": "graph_new_http_domain_ratio",
+          "mean_abs_shap": 0.1244714043548093,
+          "mean_signed_shap": -0.10145006648013341
+        },
+        {
+          "feature": "user_device_connect_zscore",
+          "mean_abs_shap": 0.11778875811230004,
+          "mean_signed_shap": -0.1049823583150697
+        }
+      ]
+    },
+    "top_alert_example": {
+      "predicted_class_id": 1,
+      "predicted_scenario_name": "Scenario 1 - Data Exfiltration",
+      "explained_class_id": 1,
+      "explained_scenario_name": "Scenario 1 - Data Exfiltration",
+      "probabilities": {
+        "Normal": 8.972037903731689e-06,
+        "Scenario 1 - Data Exfiltration": 0.999985933303833,
+        "Scenario 2 - Intellectual Property Theft": 3.7476031593541848e-06,
+        "Scenario 3 - IT Sabotage": 1.38484506351233e-06
+      },
+      "overall_threat_probability": 0.9999910279620963,
+      "base_value": 0.6856021881103516,
+      "top_drivers": [
+        {
+          "feature": "http_leak_site_count",
+          "feature_value": 1.0,
+          "shap_value": 5.755270004272461,
+          "abs_shap": 5.755270004272461,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_prior_30d_mean_device_connect",
+          "feature_value": 0.16666666666666666,
+          "shap_value": 0.7719072699546814,
+          "abs_shap": 0.7719072699546814,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "http_upload_site_count",
+          "feature_value": 1.0,
+          "shap_value": 0.39592039585113525,
+          "abs_shap": 0.39592039585113525,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_logon_zscore",
+          "feature_value": 3.6787679096857056,
+          "shap_value": 0.3110199272632599,
+          "abs_shap": 0.3110199272632599,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "logon_logoff_diff",
+          "feature_value": 0.0,
+          "shap_value": -0.30735281109809875,
+          "abs_shap": 0.30735281109809875,
+          "direction": "decreases_class_log_odds"
+        },
+        {
+          "feature": "user_prior_30d_mean_file_copy",
+          "feature_value": 0.5,
+          "shap_value": 0.27908989787101746,
+          "abs_shap": 0.27908989787101746,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_device_connect_zscore",
+          "feature_value": 1.1161113149475512,
+          "shap_value": -0.2658531963825226,
+          "abs_shap": 0.2658531963825226,
+          "direction": "decreases_class_log_odds"
+        },
+        {
+          "feature": "external_recipient_ratio",
+          "feature_value": 0.7272727272727273,
+          "shap_value": -0.13352535665035248,
+          "abs_shap": 0.13352535665035248,
+          "direction": "decreases_class_log_odds"
+        }
+      ],
+      "narrative_reasons": [
+        "`http_leak_site_count` = 1 -> +5.755 log-odds toward Scenario 1 - Data Exfiltration",
+        "`user_prior_30d_mean_device_connect` = 0.167 -> +0.772 log-odds toward Scenario 1 - Data Exfiltration",
+        "`http_upload_site_count` = 1 -> +0.396 log-odds toward Scenario 1 - Data Exfiltration",
+        "`user_logon_zscore` = 3.68 -> +0.311 log-odds toward Scenario 1 - Data Exfiltration",
+        "`logon_logoff_diff` = 0 -> -0.307 log-odds toward Scenario 1 - Data Exfiltration",
+        "`user_prior_30d_mean_file_copy` = 0.5 -> +0.279 log-odds toward Scenario 1 - Data Exfiltration",
+        "`user_device_connect_zscore` = 1.12 -> -0.266 log-odds toward Scenario 1 - Data Exfiltration",
+        "`external_recipient_ratio` = 0.727 -> -0.134 log-odds toward Scenario 1 - Data Exfiltration"
+      ],
+      "all_shap_values": [
+        -0.008189825341105461,
+        0.03803945332765579,
+        -0.011365050449967384,
+        0.0,
+        0.0,
+        0.0018946651834994555,
+        2.6096276997122914e-06,
+        0.0,
+        -0.30735281109809875,
+        0.008914818987250328,
+        -0.0021872487850487232,
+        0.006272564642131329,
+        0.0022338551934808493,
+        -0.004622137639671564,
+        0.007858826778829098,
+        -0.0051879845559597015,
+        -0.0056926109828054905,
+        0.0,
+        0.0313388854265213,
+        0.0015587350353598595,
+        0.0,
+        0.0,
+        0.0003357299428898841,
+        -0.0023669644724577665,
+        0.0,
+        -0.0018855484668165445,
+        0.001119098742492497,
+        0.0,
+        -0.02058388665318489,
+        -0.009612747468054295,
+        -0.004953792784363031,
+        0.0002397352654952556,
+        0.001008322462439537,
+        0.0,
+        -0.03229822218418121,
+        -0.10070375353097916,
+        -0.13352535665035248,
+        0.0443032905459404,
+        -0.037715937942266464,
+        -0.011059688404202461,
+        -0.036260318011045456,
+        5.755270004272461,
+        0.0,
+        0.39592039585113525,
+        -0.04323556274175644,
+        -0.0163857564330101,
+        0.007354850880801678,
+        -0.0018117895815521479,
+        0.0,
+        -0.003163006389513612,
+        -0.02670850045979023,
+        -0.001147138886153698,
+        0.07753240317106247,
+        0.0,
+        0.0,
+        -0.000814553233794868,
+        0.004979529418051243,
+        0.04979822784662247,
+        0.0,
+        0.05927075445652008,
+        0.7719072699546814,
+        -0.2658531963825226,
+        0.012278957292437553,
+        -0.03876347094774246,
+        -0.004319687373936176,
+        -0.027124857529997826,
+        -0.016215819865465164,
+        -0.09282995760440826,
+        -0.01150439027696848,
+        0.3110199272632599,
+        0.27908989787101746,
+        0.014208963140845299,
+        0.012372331693768501,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0027551937382668257,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0021735636983066797,
+        0.0020722642075270414,
+        -0.038843318819999695,
+        0.014993379823863506,
+        0.0,
+        0.0,
+        0.0,
+        -0.03993527963757515,
+        0.0,
+        -0.0019195507047697902
+      ],
+      "feature_values": [
+        2.0,
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        17.0,
+        1.0,
+        0.0,
+        0.5,
+        15.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        6.0,
+        6.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        11.0,
+        8.0,
+        266033.0,
+        5.0,
+        3.0,
+        0.0,
+        0.0,
+        17.0,
+        8.0,
+        0.7272727272727273,
+        24184.81818181818,
+        117.0,
+        3.0,
+        11.0,
+        1.0,
+        0.0,
+        1.0,
+        52.0,
+        0.02564102564102564,
+        2.0,
+        134.0,
+        4.0,
+        6.0,
+        0.04477611940298507,
+        12.491379399144487,
+        1.0,
+        1.0,
+        1.0,
+        241.0,
+        1.0,
+        1.0,
+        1.0,
+        5.0,
+        0.16666666666666666,
+        1.1161113149475512,
+        5.1,
+        0.10047807670872565,
+        10.766666666666667,
+        0.41056625538311337,
+        113.96666666666667,
+        2.68666792712576,
+        1.0666666666666667,
+        3.6787679096857056,
+        0.5,
+        -0.18257418583505536,
+        3.75,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        18.0,
+        1.0,
+        0.0,
+        21.0,
+        0.0,
+        180.0,
+        0.0,
+        0.0
+      ],
+      "feature_names": [
+        "logon_count",
+        "logoff_count",
+        "after_hours_logon_count",
+        "weekend_logon_count",
+        "is_weekend",
+        "first_logon_hour",
+        "last_logoff_hour",
+        "unique_pcs_logged_on",
+        "logon_logoff_diff",
+        "after_hours_logon_ratio",
+        "workday_span_hours",
+        "device_connect_count",
+        "device_disconnect_count",
+        "device_total_events",
+        "after_hours_device_count",
+        "first_device_hour",
+        "last_device_hour",
+        "unique_device_pcs",
+        "file_copy_count",
+        "file_doc_count",
+        "file_pdf_count",
+        "file_txt_count",
+        "file_jpg_count",
+        "file_zip_count",
+        "file_exe_count",
+        "after_hours_file_count",
+        "file_unique_extensions",
+        "emails_sent_count",
+        "external_email_count",
+        "total_email_bytes",
+        "total_attachments",
+        "emails_with_attachments",
+        "large_attachment_email_count",
+        "after_hours_email_count",
+        "unique_recipients_count",
+        "unique_external_email_domains",
+        "external_recipient_ratio",
+        "mean_email_bytes",
+        "http_request_count",
+        "after_hours_http_count",
+        "http_job_site_count",
+        "http_leak_site_count",
+        "http_keylogger_site_count",
+        "http_upload_site_count",
+        "unique_http_domains",
+        "after_hours_http_ratio",
+        "day_of_week",
+        "total_all_events",
+        "active_modalities_count",
+        "after_hours_total_events",
+        "after_hours_total_ratio",
+        "log_total_email_bytes",
+        "device_connect_without_file_copy_flag",
+        "usb_plus_after_hours_flag",
+        "job_browse_plus_usb_flag",
+        "user_prior_active_days",
+        "days_since_prev_activity",
+        "user_prior_ever_used_usb",
+        "user_prior_ever_after_hours_logon",
+        "user_prior_7d_device_connects",
+        "user_prior_30d_mean_device_connect",
+        "user_device_connect_zscore",
+        "user_prior_30d_mean_after_hours",
+        "user_after_hours_zscore",
+        "user_prior_30d_mean_email",
+        "user_email_zscore",
+        "user_prior_30d_mean_http",
+        "user_http_zscore",
+        "user_prior_30d_mean_logon",
+        "user_logon_zscore",
+        "user_prior_30d_mean_file_copy",
+        "user_file_copy_zscore",
+        "user_usb_ratio_to_30d_mean",
+        "ldap_known_prior_month",
+        "ldap_is_it_admin",
+        "ldap_is_executive",
+        "ldap_is_manager_or_sup",
+        "ldap_fu_0",
+        "ldap_fu_1",
+        "ldap_fu_2",
+        "ldap_fu_3",
+        "ldap_fu_4",
+        "ldap_fu_5",
+        "ldap_fu_6",
+        "graph_user_pc_degree",
+        "graph_new_pc_today_count",
+        "graph_accessed_pc_user_degree_max",
+        "graph_user_usb_pc_degree",
+        "graph_new_usb_pc_today_count",
+        "graph_user_ext_domain_degree",
+        "graph_new_ext_domain_today_count",
+        "graph_user_http_domain_degree",
+        "graph_new_http_domain_today_count",
+        "graph_new_http_domain_ratio"
+      ],
+      "user_id": "MYD0978",
+      "date": "2010-12-15",
+      "actual_scenario_id": 1
+    }
+  },
+  "experiment_2_chronological": {
+    "split_info": {
+      "protocol": "Experiment 2: Strict Chronological Split",
+      "train_range": "2010-01-02 -> 2010-11-30",
+      "val_range": "2010-12-01 -> 2011-01-31",
+      "test_range": "2011-02-01 -> 2011-05-17",
+      "temporal_order_verified": true
+    },
+    "partition_class_counts": {
+      "train": {
+        "0": 227294,
+        "1": 64,
+        "2": 580,
+        "3": 16
+      },
+      "val": {
+        "0": 37329,
+        "1": 12,
+        "2": 124,
+        "3": 2
+      },
+      "test": {
+        "0": 64863,
+        "1": 9,
+        "2": 157,
+        "3": 2
+      }
+    },
+    "xgboost_config": {
+      "weight_power": 1.0,
+      "class_weights_summary": {
+        "0": 0.2507259320527597,
+        "1": 890.4453125,
+        "2": 98.25603448275865,
+        "3": 3561.78125
+      },
+      "best_iteration": 201
+    },
+    "xgboost_multiclass_metrics": {
+      "sample_count": 65031,
+      "accuracy": 0.9994925497070628,
+      "macro_precision": 0.7424987014772705,
+      "macro_recall": 0.9395594546113901,
+      "macro_f1": 0.8075449114778861,
+      "weighted_f1": 0.9995163832413949,
+      "multiclass_log_loss": 0.0016904334465125679,
+      "macro_ovr_roc_auc": 0.9999696736097688,
+      "confusion_matrix_4x4": [
+        [
+          64835,
+          3,
+          23,
+          2
+        ],
+        [
+          1,
+          7,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          154,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "class_id": 0,
+          "precision": 0.999938308733941,
+          "recall": 0.9995683209225599,
+          "f1": 0.9997532805970609,
+          "support": 64863,
+          "ovr_roc_auc": 0.9999413599212406,
+          "pr_auc": 0.9999998479685562
+        },
+        "Scenario 1 - Data Exfiltration": {
+          "class_id": 1,
+          "precision": 0.7,
+          "recall": 0.7777777777777778,
+          "f1": 0.7368421052631579,
+          "support": 9,
+          "ovr_roc_auc": 0.9999777852966004,
+          "pr_auc": 0.9112174375332271
+        },
+        "Scenario 2 - Intellectual Property Theft": {
+          "class_id": 2,
+          "precision": 0.8700564971751412,
+          "recall": 0.9808917197452229,
+          "f1": 0.9221556886227545,
+          "support": 157,
+          "ovr_roc_auc": 0.9999595492212342,
+          "pr_auc": 0.9898686851640486
+        },
+        "Scenario 3 - IT Sabotage": {
+          "class_id": 3,
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285714,
+          "support": 2,
+          "ovr_roc_auc": 0.9999999999999999,
+          "pr_auc": 1.0
+        }
+      },
+      "derived_binary_threat_argmax": {
+        "precision": 0.8541666666666666,
+        "recall": 0.9761904761904762,
+        "f1": 0.9111111111111111,
+        "roc_auc": 0.9999413599212406,
+        "pr_auc": 0.9862441125680879
+      },
+      "derived_binary_threat_tuned_threshold": {
+        "threshold": 0.875,
+        "precision": 0.9691358024691358,
+        "recall": 0.9345238095238095,
+        "f1": 0.9515151515151515
+      }
+    },
+    "isolation_forest_binary_metrics": {
+      "operational_threshold": 0.44965410576019804,
+      "precision": 0.012558869701726845,
+      "recall": 0.8571428571428571,
+      "f1": 0.02475502836513667,
+      "roc_auc": 0.877463342150452,
+      "pr_auc": 0.009584121229163741
+    },
+    "ensemble_binary_metrics": {
+      "xgb_weight": 0.95,
+      "iso_norm_bounds": [
+        0.3409028024390133,
+        0.5856297103091401
+      ],
+      "operational_threshold": 0.85,
+      "precision": 0.9693251533742331,
+      "recall": 0.9404761904761905,
+      "f1": 0.9546827794561934,
+      "roc_auc": 0.9999287876351843,
+      "pr_auc": 0.967100528399684
+    },
+    "precision_at_k_comparison": {
+      "XGBoost": [
+        {
+          "budget_ratio": 0.0025,
+          "budget_pct": 0.25,
+          "k": 162,
+          "tp_at_k": 157,
+          "fp_at_k": 5,
+          "precision_at_k": 0.9691358024691358,
+          "recall_at_k": 0.9345238095238095,
+          "f1_at_k": 0.9515151515151514,
+          "lift_at_k": 375.14208553791883,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 188800.0,
+          "net_savings": 2331200.0
+        },
+        {
+          "budget_ratio": 0.005,
+          "budget_pct": 0.5,
+          "k": 325,
+          "tp_at_k": 167,
+          "fp_at_k": 158,
+          "precision_at_k": 0.5138461538461538,
+          "recall_at_k": 0.9940476190476191,
+          "f1_at_k": 0.6774847870182557,
+          "lift_at_k": 198.90434065934065,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 47950.0,
+          "net_savings": 2472050.0
+        },
+        {
+          "budget_ratio": 0.01,
+          "budget_pct": 1.0,
+          "k": 650,
+          "tp_at_k": 168,
+          "fp_at_k": 482,
+          "precision_at_k": 0.25846153846153846,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.41075794621026895,
+          "lift_at_k": 100.0476923076923,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 49300.0,
+          "net_savings": 2470700.0
+        },
+        {
+          "budget_ratio": 0.02,
+          "budget_pct": 2.0,
+          "k": 1300,
+          "tp_at_k": 168,
+          "fp_at_k": 1132,
+          "precision_at_k": 0.12923076923076923,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.22888283378746593,
+          "lift_at_k": 50.02384615384615,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 81800.0,
+          "net_savings": 2438200.0
+        },
+        {
+          "budget_ratio": 0.05,
+          "budget_pct": 5.0,
+          "k": 3251,
+          "tp_at_k": 168,
+          "fp_at_k": 3083,
+          "precision_at_k": 0.05167640725930483,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.09827434922491957,
+          "lift_at_k": 20.003383574284836,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 179350.0,
+          "net_savings": 2340650.0
+        }
+      ],
+      "Dual-Layer Ensemble": [
+        {
+          "budget_ratio": 0.0025,
+          "budget_pct": 0.25,
+          "k": 162,
+          "tp_at_k": 157,
+          "fp_at_k": 5,
+          "precision_at_k": 0.9691358024691358,
+          "recall_at_k": 0.9345238095238095,
+          "f1_at_k": 0.9515151515151514,
+          "lift_at_k": 375.14208553791883,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 188800.0,
+          "net_savings": 2331200.0
+        },
+        {
+          "budget_ratio": 0.005,
+          "budget_pct": 0.5,
+          "k": 325,
+          "tp_at_k": 167,
+          "fp_at_k": 158,
+          "precision_at_k": 0.5138461538461538,
+          "recall_at_k": 0.9940476190476191,
+          "f1_at_k": 0.6774847870182557,
+          "lift_at_k": 198.90434065934065,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 47950.0,
+          "net_savings": 2472050.0
+        },
+        {
+          "budget_ratio": 0.01,
+          "budget_pct": 1.0,
+          "k": 650,
+          "tp_at_k": 168,
+          "fp_at_k": 482,
+          "precision_at_k": 0.25846153846153846,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.41075794621026895,
+          "lift_at_k": 100.0476923076923,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 49300.0,
+          "net_savings": 2470700.0
+        },
+        {
+          "budget_ratio": 0.02,
+          "budget_pct": 2.0,
+          "k": 1300,
+          "tp_at_k": 168,
+          "fp_at_k": 1132,
+          "precision_at_k": 0.12923076923076923,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.22888283378746593,
+          "lift_at_k": 50.02384615384615,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 81800.0,
+          "net_savings": 2438200.0
+        },
+        {
+          "budget_ratio": 0.05,
+          "budget_pct": 5.0,
+          "k": 3251,
+          "tp_at_k": 168,
+          "fp_at_k": 3083,
+          "precision_at_k": 0.05167640725930483,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.09827434922491957,
+          "lift_at_k": 20.003383574284836,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 179350.0,
+          "net_savings": 2340650.0
+        }
+      ],
+      "Isolation Forest": [
+        {
+          "budget_ratio": 0.0025,
+          "budget_pct": 0.25,
+          "k": 162,
+          "tp_at_k": 0,
+          "fp_at_k": 162,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1_at_k": 0.0,
+          "lift_at_k": 0.0,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 2528100.0,
+          "net_savings": -8100.0
+        },
+        {
+          "budget_ratio": 0.005,
+          "budget_pct": 0.5,
+          "k": 325,
+          "tp_at_k": 1,
+          "fp_at_k": 324,
+          "precision_at_k": 0.003076923076923077,
+          "recall_at_k": 0.005952380952380952,
+          "f1_at_k": 0.004056795131845842,
+          "lift_at_k": 1.191043956043956,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 2521350.0,
+          "net_savings": -1350.0
+        },
+        {
+          "budget_ratio": 0.01,
+          "budget_pct": 1.0,
+          "k": 650,
+          "tp_at_k": 3,
+          "fp_at_k": 647,
+          "precision_at_k": 0.004615384615384616,
+          "recall_at_k": 0.017857142857142856,
+          "f1_at_k": 0.007334963325183375,
+          "lift_at_k": 1.7865659340659341,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 2507800.0,
+          "net_savings": 12200.0
+        },
+        {
+          "budget_ratio": 0.02,
+          "budget_pct": 2.0,
+          "k": 1300,
+          "tp_at_k": 5,
+          "fp_at_k": 1295,
+          "precision_at_k": 0.0038461538461538464,
+          "recall_at_k": 0.02976190476190476,
+          "f1_at_k": 0.006811989100817439,
+          "lift_at_k": 1.4888049450549452,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 2510500.0,
+          "net_savings": 9500.0
+        },
+        {
+          "budget_ratio": 0.05,
+          "budget_pct": 5.0,
+          "k": 3251,
+          "tp_at_k": 13,
+          "fp_at_k": 3238,
+          "precision_at_k": 0.003998769609350969,
+          "recall_at_k": 0.07738095238095238,
+          "f1_at_k": 0.0076045627376425855,
+          "lift_at_k": 1.54788087181966,
+          "baseline_prevalence": 0.002583383309498547,
+          "total_security_cost": 2488850.0,
+          "net_savings": 31150.0
+        }
+      ]
+    },
+    "policy_b_plus_sensitivity": {
+      "policy_b_positives_in_test": 168,
+      "policy_b_plus_positives_in_test": 169,
+      "xgb_pr_auc_policy_b": 0.9862441125680879,
+      "xgb_pr_auc_policy_b_plus": 0.9806819463996125,
+      "xgb_precision_at_1pct_policy_b": 0.25846153846153846,
+      "xgb_precision_at_1pct_policy_b_plus": 0.25846153846153846
+    },
+    "shap_verification": {
+      "max_abs_diff_overall": 4.7582643674104474e-06,
+      "per_class_max_abs_diff": {
+        "Normal": 4.7582643674104474e-06,
+        "Scenario 1 - Data Exfiltration": 3.051696694456041e-06,
+        "Scenario 2 - Intellectual Property Theft": 3.346871380927041e-06,
+        "Scenario 3 - IT Sabotage": 2.488604877726175e-06
+      },
+      "passed": true
+    },
+    "shap_global_top15": [
+      {
+        "feature": "user_prior_30d_mean_device_connect",
+        "mean_abs_shap_overall": 0.998724973465689,
+        "mean_abs_shap_normal": 0.19134533834312198,
+        "mean_abs_shap_scenario_1": 0.5885422326878518,
+        "mean_abs_shap_scenario_2": 3.2148638884138983,
+        "mean_abs_shap_scenario_3": 0.00014843441788415214
+      },
+      {
+        "feature": "logoff_count",
+        "mean_abs_shap_overall": 0.6180552449730459,
+        "mean_abs_shap_normal": 0.286150077550172,
+        "mean_abs_shap_scenario_1": 0.5995465307002552,
+        "mean_abs_shap_scenario_2": 0.0021616900720319576,
+        "mean_abs_shap_scenario_3": 1.5843626815697243
+      },
+      {
+        "feature": "http_leak_site_count",
+        "mean_abs_shap_overall": 0.5975870518868187,
+        "mean_abs_shap_normal": 0.03412958691448163,
+        "mean_abs_shap_scenario_1": 2.3542938313741555,
+        "mean_abs_shap_scenario_2": 0.0019247892586377517,
+        "mean_abs_shap_scenario_3": 0.0
+      },
+      {
+        "feature": "user_http_zscore",
+        "mean_abs_shap_overall": 0.48801892634571054,
+        "mean_abs_shap_normal": 1.2077642192078315,
+        "mean_abs_shap_scenario_1": 0.1718525920819695,
+        "mean_abs_shap_scenario_2": 0.5685290471979485,
+        "mean_abs_shap_scenario_3": 0.003929846895092608
+      },
+      {
+        "feature": "after_hours_http_ratio",
+        "mean_abs_shap_overall": 0.3406732654455221,
+        "mean_abs_shap_normal": 0.1042169391911321,
+        "mean_abs_shap_scenario_1": 0.03052283118348401,
+        "mean_abs_shap_scenario_2": 0.006493584395552327,
+        "mean_abs_shap_scenario_3": 1.22145970701192
+      },
+      {
+        "feature": "user_prior_7d_device_connects",
+        "mean_abs_shap_overall": 0.3385623194754271,
+        "mean_abs_shap_normal": 0.9152758322604492,
+        "mean_abs_shap_scenario_1": 0.3148069014920081,
+        "mean_abs_shap_scenario_2": 0.12375587368078522,
+        "mean_abs_shap_scenario_3": 0.00041067046846580415
+      },
+      {
+        "feature": "user_prior_30d_mean_file_copy",
+        "mean_abs_shap_overall": 0.25138431200519595,
+        "mean_abs_shap_normal": 0.15422616625620775,
+        "mean_abs_shap_scenario_1": 0.3306452788871513,
+        "mean_abs_shap_scenario_2": 0.5206658028774249,
+        "mean_abs_shap_scenario_3": 0.0
+      },
+      {
+        "feature": "http_request_count",
+        "mean_abs_shap_overall": 0.2473203116509006,
+        "mean_abs_shap_normal": 0.4177632965364792,
+        "mean_abs_shap_scenario_1": 0.039815707914489344,
+        "mean_abs_shap_scenario_2": 0.5317022421526338,
+        "mean_abs_shap_scenario_3": 0.0
+      },
+      {
+        "feature": "graph_user_pc_degree",
+        "mean_abs_shap_overall": 0.23479918203839564,
+        "mean_abs_shap_normal": 0.029552161400053015,
+        "mean_abs_shap_scenario_1": 0.002579023320743789,
+        "mean_abs_shap_scenario_2": 0.013997641057052685,
+        "mean_abs_shap_scenario_3": 0.8930679023757331
+      },
+      {
+        "feature": "user_prior_ever_used_usb",
+        "mean_abs_shap_overall": 0.21815097932080701,
+        "mean_abs_shap_normal": 0.6499792540074512,
+        "mean_abs_shap_scenario_1": 0.22262466327577685,
+        "mean_abs_shap_scenario_2": 0.0,
+        "mean_abs_shap_scenario_3": 0.0
+      },
+      {
+        "feature": "after_hours_http_count",
+        "mean_abs_shap_overall": 0.18559993277645204,
+        "mean_abs_shap_normal": 0.041750360794490286,
+        "mean_abs_shap_scenario_1": 0.006759110500808191,
+        "mean_abs_shap_scenario_2": 0.017522634266636746,
+        "mean_abs_shap_scenario_3": 0.6763676255438729
+      },
+      {
+        "feature": "day_of_week",
+        "mean_abs_shap_overall": 0.17613328039926485,
+        "mean_abs_shap_normal": 0.032741922309538915,
+        "mean_abs_shap_scenario_1": 0.025389924579994814,
+        "mean_abs_shap_scenario_2": 0.03172691716444761,
+        "mean_abs_shap_scenario_3": 0.6146743575430781
+      },
+      {
+        "feature": "user_device_connect_zscore",
+        "mean_abs_shap_overall": 0.15620422898158084,
+        "mean_abs_shap_normal": 0.06801985468641426,
+        "mean_abs_shap_scenario_1": 0.5061649477725075,
+        "mean_abs_shap_scenario_2": 0.030691988965911337,
+        "mean_abs_shap_scenario_3": 0.01994012450149026
+      },
+      {
+        "feature": "last_logoff_hour",
+        "mean_abs_shap_overall": 0.15608315335658085,
+        "mean_abs_shap_normal": 0.019982201932475924,
+        "mean_abs_shap_scenario_1": 0.0064917837620290094,
+        "mean_abs_shap_scenario_2": 0.01728501537968066,
+        "mean_abs_shap_scenario_3": 0.5805736123521378
+      },
+      {
+        "feature": "user_logon_zscore",
+        "mean_abs_shap_overall": 0.12806415046046526,
+        "mean_abs_shap_normal": 0.025497351981980644,
+        "mean_abs_shap_scenario_1": 0.44663709616623654,
+        "mean_abs_shap_scenario_2": 0.024929476946166377,
+        "mean_abs_shap_scenario_3": 0.015192676747477483
+      }
+    ],
+    "shap_class_specific_top10": {
+      "Normal": [
+        {
+          "feature": "user_http_zscore",
+          "mean_abs_shap": 1.2077642192078315,
+          "mean_signed_shap": 0.9988060708323876
+        },
+        {
+          "feature": "user_prior_7d_device_connects",
+          "mean_abs_shap": 0.9152758322604492,
+          "mean_signed_shap": 0.7590819612051872
+        },
+        {
+          "feature": "user_prior_ever_used_usb",
+          "mean_abs_shap": 0.6499792540074512,
+          "mean_signed_shap": 0.4966357231693066
+        },
+        {
+          "feature": "http_request_count",
+          "mean_abs_shap": 0.4177632965364792,
+          "mean_signed_shap": 0.26376179223567753
+        },
+        {
+          "feature": "user_usb_ratio_to_30d_mean",
+          "mean_abs_shap": 0.32537480318722295,
+          "mean_signed_shap": 0.25218970131230606
+        },
+        {
+          "feature": "user_email_zscore",
+          "mean_abs_shap": 0.30863683975847633,
+          "mean_signed_shap": 0.22796309327307357
+        },
+        {
+          "feature": "logoff_count",
+          "mean_abs_shap": 0.286150077550172,
+          "mean_signed_shap": 0.25055399346749835
+        },
+        {
+          "feature": "user_prior_30d_mean_device_connect",
+          "mean_abs_shap": 0.19134533834312198,
+          "mean_signed_shap": 0.1832158539144585
+        },
+        {
+          "feature": "after_hours_device_count",
+          "mean_abs_shap": 0.17556833144965178,
+          "mean_signed_shap": 0.15853766025237934
+        },
+        {
+          "feature": "user_prior_30d_mean_file_copy",
+          "mean_abs_shap": 0.15422616625620775,
+          "mean_signed_shap": 0.04347089430836701
+        }
+      ],
+      "Scenario 1 - Data Exfiltration": [
+        {
+          "feature": "http_leak_site_count",
+          "mean_abs_shap": 2.3542938313741555,
+          "mean_signed_shap": -2.3253525149697127
+        },
+        {
+          "feature": "logoff_count",
+          "mean_abs_shap": 0.5995465307002552,
+          "mean_signed_shap": -0.571140216847964
+        },
+        {
+          "feature": "user_prior_30d_mean_device_connect",
+          "mean_abs_shap": 0.5885422326878518,
+          "mean_signed_shap": -0.11956200040904791
+        },
+        {
+          "feature": "user_device_connect_zscore",
+          "mean_abs_shap": 0.5061649477725075,
+          "mean_signed_shap": -0.4935184970918367
+        },
+        {
+          "feature": "user_logon_zscore",
+          "mean_abs_shap": 0.44663709616623654,
+          "mean_signed_shap": -0.4360947954339971
+        },
+        {
+          "feature": "user_prior_30d_mean_file_copy",
+          "mean_abs_shap": 0.3306452788871513,
+          "mean_signed_shap": -0.3178107424191394
+        },
+        {
+          "feature": "logon_logoff_diff",
+          "mean_abs_shap": 0.3190371447495524,
+          "mean_signed_shap": -0.31438043355561984
+        },
+        {
+          "feature": "user_prior_7d_device_connects",
+          "mean_abs_shap": 0.3148069014920081,
+          "mean_signed_shap": -0.28896327034187697
+        },
+        {
+          "feature": "user_prior_ever_used_usb",
+          "mean_abs_shap": 0.22262466327577685,
+          "mean_signed_shap": -0.20694369514894462
+        },
+        {
+          "feature": "user_http_zscore",
+          "mean_abs_shap": 0.1718525920819695,
+          "mean_signed_shap": -0.16928148883268535
+        }
+      ],
+      "Scenario 2 - Intellectual Property Theft": [
+        {
+          "feature": "user_prior_30d_mean_device_connect",
+          "mean_abs_shap": 3.2148638884138983,
+          "mean_signed_shap": -2.824920037979151
+        },
+        {
+          "feature": "user_http_zscore",
+          "mean_abs_shap": 0.5685290471979485,
+          "mean_signed_shap": -0.4635001056861814
+        },
+        {
+          "feature": "http_request_count",
+          "mean_abs_shap": 0.5317022421526338,
+          "mean_signed_shap": -0.36939097754844896
+        },
+        {
+          "feature": "user_prior_30d_mean_file_copy",
+          "mean_abs_shap": 0.5206658028774249,
+          "mean_signed_shap": -0.372176706085538
+        },
+        {
+          "feature": "http_job_site_count",
+          "mean_abs_shap": 0.3170451339061057,
+          "mean_signed_shap": -0.17069107986520365
+        },
+        {
+          "feature": "user_email_zscore",
+          "mean_abs_shap": 0.1524377079252775,
+          "mean_signed_shap": -0.11348957724337266
+        },
+        {
+          "feature": "user_prior_7d_device_connects",
+          "mean_abs_shap": 0.12375587368078522,
+          "mean_signed_shap": -0.11780380658476851
+        },
+        {
+          "feature": "user_prior_30d_mean_http",
+          "mean_abs_shap": 0.12186145509169591,
+          "mean_signed_shap": -0.030657983174667284
+        },
+        {
+          "feature": "user_prior_30d_mean_email",
+          "mean_abs_shap": 0.08364371716961505,
+          "mean_signed_shap": -0.026660592431498195
+        },
+        {
+          "feature": "user_prior_30d_mean_after_hours",
+          "mean_abs_shap": 0.07453670517402364,
+          "mean_signed_shap": -0.0560633130426113
+        }
+      ],
+      "Scenario 3 - IT Sabotage": [
+        {
+          "feature": "logoff_count",
+          "mean_abs_shap": 1.5843626815697243,
+          "mean_signed_shap": -1.5119362935490872
+        },
+        {
+          "feature": "after_hours_http_ratio",
+          "mean_abs_shap": 1.22145970701192,
+          "mean_signed_shap": -1.2145265652917236
+        },
+        {
+          "feature": "graph_user_pc_degree",
+          "mean_abs_shap": 0.8930679023757331,
+          "mean_signed_shap": -0.8589470163769629
+        },
+        {
+          "feature": "after_hours_http_count",
+          "mean_abs_shap": 0.6763676255438729,
+          "mean_signed_shap": -0.6699210932866476
+        },
+        {
+          "feature": "day_of_week",
+          "mean_abs_shap": 0.6146743575430781,
+          "mean_signed_shap": -0.5980974186548329
+        },
+        {
+          "feature": "last_logoff_hour",
+          "mean_abs_shap": 0.5805736123521378,
+          "mean_signed_shap": -0.5564294495693837
+        },
+        {
+          "feature": "after_hours_total_events",
+          "mean_abs_shap": 0.13925592786935473,
+          "mean_signed_shap": -0.13704320641284784
+        },
+        {
+          "feature": "unique_http_domains",
+          "mean_abs_shap": 0.10373240659832661,
+          "mean_signed_shap": -0.10188179215617203
+        },
+        {
+          "feature": "unique_pcs_logged_on",
+          "mean_abs_shap": 0.07917466514773186,
+          "mean_signed_shap": -0.07553361581060393
+        },
+        {
+          "feature": "total_email_bytes",
+          "mean_abs_shap": 0.06598362878783197,
+          "mean_signed_shap": -0.05090015025172701
+        }
+      ]
+    },
+    "top_alert_example": {
+      "predicted_class_id": 2,
+      "predicted_scenario_name": "Scenario 2 - Intellectual Property Theft",
+      "explained_class_id": 2,
+      "explained_scenario_name": "Scenario 2 - Intellectual Property Theft",
+      "probabilities": {
+        "Normal": 1.604594763193745e-05,
+        "Scenario 1 - Data Exfiltration": 6.9387997427838854e-06,
+        "Scenario 2 - Intellectual Property Theft": 0.9999713897705078,
+        "Scenario 3 - IT Sabotage": 5.663564479618799e-06
+      },
+      "overall_threat_probability": 0.9999839540523681,
+      "base_value": 0.5641640424728394,
+      "top_drivers": [
+        {
+          "feature": "user_prior_30d_mean_device_connect",
+          "feature_value": 2.2,
+          "shap_value": 2.152296543121338,
+          "abs_shap": 2.152296543121338,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_prior_30d_mean_file_copy",
+          "feature_value": 2.2,
+          "shap_value": 1.1093316078186035,
+          "abs_shap": 1.1093316078186035,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_http_zscore",
+          "feature_value": 1.2961905838353247,
+          "shap_value": 1.0905811786651611,
+          "abs_shap": 1.0905811786651611,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_email_zscore",
+          "feature_value": 1.5766148184367306,
+          "shap_value": 0.44266968965530396,
+          "abs_shap": 0.44266968965530396,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_prior_30d_mean_http",
+          "feature_value": 96.3,
+          "shap_value": 0.408936470746994,
+          "abs_shap": 0.408936470746994,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "http_job_site_count",
+          "feature_value": 1.0,
+          "shap_value": 0.40276098251342773,
+          "abs_shap": 0.40276098251342773,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "http_request_count",
+          "feature_value": 100.0,
+          "shap_value": 0.22956310212612152,
+          "abs_shap": 0.22956310212612152,
+          "direction": "increases_class_log_odds"
+        },
+        {
+          "feature": "user_prior_30d_mean_after_hours",
+          "feature_value": 6.433333333333334,
+          "shap_value": -0.14078719913959503,
+          "abs_shap": 0.14078719913959503,
+          "direction": "decreases_class_log_odds"
+        }
+      ],
+      "narrative_reasons": [
+        "`user_prior_30d_mean_device_connect` = 2.2 -> +2.152 log-odds toward Scenario 2 - Intellectual Property Theft",
+        "`user_prior_30d_mean_file_copy` = 2.2 -> +1.109 log-odds toward Scenario 2 - Intellectual Property Theft",
+        "`user_http_zscore` = 1.3 -> +1.091 log-odds toward Scenario 2 - Intellectual Property Theft",
+        "`user_email_zscore` = 1.58 -> +0.443 log-odds toward Scenario 2 - Intellectual Property Theft",
+        "`user_prior_30d_mean_http` = 96.3 -> +0.409 log-odds toward Scenario 2 - Intellectual Property Theft",
+        "`http_job_site_count` = 1 -> +0.403 log-odds toward Scenario 2 - Intellectual Property Theft",
+        "`http_request_count` = 100 -> +0.230 log-odds toward Scenario 2 - Intellectual Property Theft",
+        "`user_prior_30d_mean_after_hours` = 6.43 -> -0.141 log-odds toward Scenario 2 - Intellectual Property Theft"
+      ],
+      "all_shap_values": [
+        -0.00010030600242316723,
+        0.007775949314236641,
+        0.0019896659068763256,
+        0.0,
+        0.0,
+        0.005436680745333433,
+        -0.004956498742103577,
+        0.0,
+        -0.00033656618325039744,
+        0.0034827510826289654,
+        0.03266933187842369,
+        -0.02419772930443287,
+        -0.025851868093013763,
+        -0.003512011608108878,
+        0.0034870714880526066,
+        -0.002888691145926714,
+        0.0013579181395471096,
+        -0.0005594030953943729,
+        -0.0015245117247104645,
+        0.0003635773900896311,
+        -0.0037772266659885645,
+        0.0,
+        0.0,
+        0.0,
+        0.0004481962532736361,
+        -7.41216354072094e-06,
+        0.0004795151762664318,
+        0.014193090610206127,
+        -0.002015559235587716,
+        -0.008875913918018341,
+        -0.0012444322928786278,
+        -0.0013734985841438174,
+        -0.0005520542617887259,
+        -0.0046958778984844685,
+        0.010161109268665314,
+        -0.0037141575012356043,
+        -0.004692406859248877,
+        -0.03685561195015907,
+        0.22956310212612152,
+        0.03521227836608887,
+        0.40276098251342773,
+        0.008986087515950203,
+        0.010898398235440254,
+        0.0023339197505265474,
+        -0.01171184703707695,
+        0.0026102366391569376,
+        0.019395628944039345,
+        -0.0007609492167830467,
+        -0.000261826382484287,
+        0.05786323547363281,
+        0.001934724161401391,
+        -0.011033497750759125,
+        0.0,
+        0.0,
+        0.07092802971601486,
+        0.050902798771858215,
+        -0.0029245445039123297,
+        0.0,
+        0.002467353828251362,
+        0.018183808773756027,
+        2.152296543121338,
+        -0.02098293974995613,
+        -0.14078719913959503,
+        -0.010332762263715267,
+        -0.0015485852491110563,
+        0.44266968965530396,
+        0.408936470746994,
+        1.0905811786651611,
+        0.020445801317691803,
+        0.05352430418133736,
+        1.1093316078186035,
+        0.008494250476360321,
+        -0.04511982575058937,
+        0.0,
+        0.0,
+        0.0,
+        0.0005529311019927263,
+        0.0,
+        -0.0018737530335783958,
+        -0.006801299750804901,
+        0.0,
+        0.022215021774172783,
+        -0.0071695344522595406,
+        0.0,
+        -0.00556144118309021,
+        0.008219882845878601,
+        0.0017080872785300016,
+        0.0019712497014552355,
+        0.0,
+        -0.0020616394467651844,
+        0.0,
+        -0.01239314116537571,
+        -0.014995799399912357,
+        -0.017870977520942688
+      ],
+      "feature_values": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        9.0,
+        18.0,
+        1.0,
+        0.0,
+        0.0,
+        9.0,
+        2.0,
+        2.0,
+        4.0,
+        0.0,
+        12.0,
+        14.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        11.0,
+        8.0,
+        356634.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        12.0,
+        7.0,
+        0.7272727272727273,
+        32421.272727272728,
+        100.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        30.0,
+        0.0,
+        1.0,
+        117.0,
+        4.0,
+        0.0,
+        0.0,
+        12.784468128781624,
+        1.0,
+        0.0,
+        1.0,
+        282.0,
+        1.0,
+        1.0,
+        0.0,
+        17.0,
+        2.2,
+        -0.20069324297987162,
+        6.433333333333334,
+        -1.4700941466831428,
+        8.6,
+        1.5766148184367306,
+        96.3,
+        1.2961905838353247,
+        1.0,
+        0.0,
+        2.2,
+        -1.0779241762764782,
+        0.8695652173913042,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        24.0,
+        1.0,
+        0.0,
+        21.0,
+        0.0,
+        133.0,
+        0.0,
+        0.0
+      ],
+      "feature_names": [
+        "logon_count",
+        "logoff_count",
+        "after_hours_logon_count",
+        "weekend_logon_count",
+        "is_weekend",
+        "first_logon_hour",
+        "last_logoff_hour",
+        "unique_pcs_logged_on",
+        "logon_logoff_diff",
+        "after_hours_logon_ratio",
+        "workday_span_hours",
+        "device_connect_count",
+        "device_disconnect_count",
+        "device_total_events",
+        "after_hours_device_count",
+        "first_device_hour",
+        "last_device_hour",
+        "unique_device_pcs",
+        "file_copy_count",
+        "file_doc_count",
+        "file_pdf_count",
+        "file_txt_count",
+        "file_jpg_count",
+        "file_zip_count",
+        "file_exe_count",
+        "after_hours_file_count",
+        "file_unique_extensions",
+        "emails_sent_count",
+        "external_email_count",
+        "total_email_bytes",
+        "total_attachments",
+        "emails_with_attachments",
+        "large_attachment_email_count",
+        "after_hours_email_count",
+        "unique_recipients_count",
+        "unique_external_email_domains",
+        "external_recipient_ratio",
+        "mean_email_bytes",
+        "http_request_count",
+        "after_hours_http_count",
+        "http_job_site_count",
+        "http_leak_site_count",
+        "http_keylogger_site_count",
+        "http_upload_site_count",
+        "unique_http_domains",
+        "after_hours_http_ratio",
+        "day_of_week",
+        "total_all_events",
+        "active_modalities_count",
+        "after_hours_total_events",
+        "after_hours_total_ratio",
+        "log_total_email_bytes",
+        "device_connect_without_file_copy_flag",
+        "usb_plus_after_hours_flag",
+        "job_browse_plus_usb_flag",
+        "user_prior_active_days",
+        "days_since_prev_activity",
+        "user_prior_ever_used_usb",
+        "user_prior_ever_after_hours_logon",
+        "user_prior_7d_device_connects",
+        "user_prior_30d_mean_device_connect",
+        "user_device_connect_zscore",
+        "user_prior_30d_mean_after_hours",
+        "user_after_hours_zscore",
+        "user_prior_30d_mean_email",
+        "user_email_zscore",
+        "user_prior_30d_mean_http",
+        "user_http_zscore",
+        "user_prior_30d_mean_logon",
+        "user_logon_zscore",
+        "user_prior_30d_mean_file_copy",
+        "user_file_copy_zscore",
+        "user_usb_ratio_to_30d_mean",
+        "ldap_known_prior_month",
+        "ldap_is_it_admin",
+        "ldap_is_executive",
+        "ldap_is_manager_or_sup",
+        "ldap_fu_0",
+        "ldap_fu_1",
+        "ldap_fu_2",
+        "ldap_fu_3",
+        "ldap_fu_4",
+        "ldap_fu_5",
+        "ldap_fu_6",
+        "graph_user_pc_degree",
+        "graph_new_pc_today_count",
+        "graph_accessed_pc_user_degree_max",
+        "graph_user_usb_pc_degree",
+        "graph_new_usb_pc_today_count",
+        "graph_user_ext_domain_degree",
+        "graph_new_ext_domain_today_count",
+        "graph_user_http_domain_degree",
+        "graph_new_http_domain_today_count",
+        "graph_new_http_domain_ratio"
+      ],
+      "user_id": "CEJ0109",
+      "date": "2011-02-15",
+      "actual_scenario_id": 2
+    }
+  }
+}

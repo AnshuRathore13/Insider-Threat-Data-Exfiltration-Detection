@@ -178,9 +178,24 @@ Start the Streamlit SOC analyst console for ranked alert triage, live TreeSHAP e
 streamlit run app/streamlit_app.py
 ```
 
-### 12. Run Full Automated Pytest Test Suite
+### 12. Run CMU-CERT r4.2 Real-Data Multi-Class Pipeline (Optional Benchmark Track)
 
-Execute the complete 54-test verification suite covering preprocessing, schema rules, past-only temporal constraints, cold-start resilience, graph metrics, model persistence, Precision@K, cost-sensitive thresholding, TreeSHAP additivity, and the Streamlit dashboard:
+Pre-built **Experiment B (`89`-feature)** models (`models/cert_r42/`) and runtime Parquets (`features.parquet`, `targets.parquet`, and test prediction Parquets under `data/processed/cert_r42/`) are tracked via **Git LFS** so a fresh clone (with `git lfs pull`) can launch the CERT r4.2 Streamlit dashboard immediately without downloading the ~15 GB raw dataset.
+
+To regenerate everything from scratch after downloading raw `r4.2/` and `answers/` into `data/raw/`, run:
+
+```powershell
+python -m src.data.cert_r42_ingest
+python -m src.features.cert_r42_features
+python -m src.evaluation.cert_r42_evaluate
+python -m src.evaluation.cert_r42_model_selection
+```
+
+*(Note: Live raw telemetry event lookup inside Dashboard Tab 2 streams CSVs on demand and requires local `data/raw/r4.2/r4.2/`.)*
+
+### 13. Run Full Automated Pytest Test Suite
+
+Execute the complete 64-test verification suite covering both the synthetic benchmark pipeline and the CMU-CERT r4.2 real-data pipeline:
 
 ```powershell
 pytest -v
@@ -231,6 +246,29 @@ Under asymmetric SOC cost assumptions (\$50 per false positive triage, \$150 per
 - **TreeSHAP Verification**: Exact additivity verified on held-out test events (`2.44e-06` max error on XGBoost log-odds margins; `3.33e-16` max error on Isolation Forest path-length score reconstruction).
 - **Top Global XGBoost Threat Drivers**: `log_bytes_transferred` (36.1% mean $|SHAP|$ share), `user_bytes_deviation` (7.6%), `dest_local_storage` (6.2%), `action_write` (5.7%), `action_preview` (5.7%), `hour_of_day` (4.3%), `is_sensitive_file` (3.9%), and `graph_user_degree` (3.4%).
 - **Exported Phase 4 Artifacts**: [`reports/phase4_report.json`](reports/phase4_report.json), [`reports/top_alerts_explanations.json`](reports/top_alerts_explanations.json), and SHAP/cost visualizations in `reports/figures/`.
+
+---
+
+##  CMU-CERT r4.2 Real-Data 4-Class Benchmark (End-of-Day Detection Track)
+
+Alongside the synthetic benchmark above, this repository provides a dedicated, isolated pipeline for the **CMU-CERT Release 4.2** dataset:
+
+- **Raw Telemetry & Scale:** `32,770,222` raw events across **five telemetry sources** (`logon.csv`, `device.csv`, `file.csv`, `email.csv`, and `http.csv`) plus 18 monthly `LDAP` organizational snapshots, aggregated into **`330,452` `(user_id, calendar_date)` user-day records**.
+- **Policy B Ground-Truth Labeling:** `329,486` Normal (`0`), `85` Scenario 1 — Data Exfiltration (`1`), `861` Scenario 2 — Intellectual Property Theft (`2`), and `20` Scenario 3 — IT Sabotage (`3`) user-days across four classification categories (`multi:softprob`, `num_class=4`).
+- **Primary Model (Experiment B — 89 Selected Features):** Removes 5 brittle scenario-specific URL/composite indicators (`http_job_site_count`, `http_leak_site_count`, `http_keylogger_site_count`, `http_upload_site_count`, `job_browse_plus_usb_flag`), eliminating benign job-browsing false positives and stabilizing balanced class weighting (`weight_power=0.5`, Standard Argmax default classification rule, with validation-tuned `q=0.995` kept as an optional high-recall SOC alert-budget rule).
+- **Architecture & Explainability:** Combines 4-class **XGBoost** (`multi:softprob`) with an independent normal-trained **Isolation Forest** anomaly layer, **past-only NetworkX graph features** (`user -> PC`, `USB PC`, `external email domain`, `HTTP domain`), multi-class **TreeSHAP** explanations (verified exact additivity within `3.89e-06`), and the **Streamlit End-of-Day Insider-Threat Detection Dashboard**.
+
+### Experiment B Primary Benchmark Metrics (Held-Out Test Evaluation)
+
+| Protocol | Accuracy | Macro F1 | Binary PR-AUC | S1 F1 (Recall) | S2 F1 (Recall) | S3 F1 (Recall) | Test Class Distribution |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Exp 1: User-Disjoint (600/200/200 users)** | **99.96%** (`0.999609`) | **0.9573** | **0.9734** | `0.8947` (`0.8500`) | `0.9345` (`0.9128`) | `1.0000` (`1.0000`) | `66,343` S0, `20` S1, `172` S2, `4` S3 |
+| **Exp 2: Chronological (`2010-01` -> `2011-05`)** | **99.98%** (`0.999754`) | **0.8521** | **0.9837** | `0.7778` (`0.7778`) | `0.9642` (`0.9427`) | `0.6667` (`1.0000`) | `64,863` S0, `9` S1, `157` S2, `2` S3 |
+
+- **Isolation Forest & Dual-Layer Ensemble (Experiment B):** Normal-trained unsupervised Isolation Forest achieves `0.8964` ROC-AUC (`Exp 1`) / `0.8722` ROC-AUC (`Exp 2`) independently (`iso_anomaly_score` kept distinct from XGBoost probabilities); Dual-Layer Ensemble (`w=0.95`) achieves `0.9194` F1 (`Exp 1`) and `0.9547` F1 (`Exp 2`). At a tight `0.50%` triage budget on Exp 1, XGBoost captures `97.45%` of threats (`191/196`), and on Exp 2 achieves `97.53%` Precision@0.25% (`158/162`).
+- **End-of-Day Detection vs. Prospective Prediction:** Experiment B performs **end-of-day same-day insider-threat detection** because `62` of its `89` features summarize activity logged across calendar day `t` (`00:00:00-23:59:59`). It must **not** be presented as a prospective predictor: when strictly restricted to the `27` features available before day `t` begins (Experiment D prospective research baseline), `Macro F1` drops to `0.4270` (`Exp 1`) and `0.4600` (`Exp 2`), and Scenario 3 recall drops to `0.0000`.
+- **Scenario 3 Statistical Uncertainty:** Across the full dataset there are only **`20` Scenario 3 positive user-days** (`4` test positives in Exp 1; `2` in Exp 2). Consequently, Scenario 3 precision, recall, and F1 carry wide confidence bounds (Wilson 95% CI `[0.5101, 1.0000]` for `4/4`; `[0.3424, 1.0000]` for `2/2`) and cannot support strong generalization claims for Scenario 3 alone.
+- **Reports, Audit & Archived Experiments:** [`reports/cert_r42_dataset_audit.md`](reports/cert_r42_dataset_audit.md), [`reports/cert_r42_ground_truth_audit.md`](reports/cert_r42_ground_truth_audit.md), [`reports/cert_r42/leakage_audit/leakage_and_evaluation_audit.md`](reports/cert_r42/leakage_audit/leakage_and_evaluation_audit.md), [`reports/cert_r42/final_model_selection_report.md`](reports/cert_r42/final_model_selection_report.md), [`reports/cert_r42/evaluation_report.json`](reports/cert_r42/evaluation_report.json), and [`archive/cert_r42/experiments/`](archive/cert_r42/experiments/).
 
 ---
 

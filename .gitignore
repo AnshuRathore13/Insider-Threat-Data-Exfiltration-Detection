@@ -47,10 +47,17 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/cert_r42/
+data/processed/cert_r42/*
+!data/processed/cert_r42/features.parquet
+!data/processed/cert_r42/targets.parquet
+!data/processed/cert_r42/exp1_test_predictions.parquet
+!data/processed/cert_r42/exp2_test_predictions.parquet
 
-# Serialized models
+# Serialized models (keep CERT Experiment B LFS-tracked models un-ignored)
 models/*
 !models/.gitkeep
+!models/cert_r42/
 
 # Generated figures and reports (tracked for auditability & visual inspection)
 
