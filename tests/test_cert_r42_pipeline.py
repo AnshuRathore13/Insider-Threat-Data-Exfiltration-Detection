@@ -40,6 +40,7 @@ from src.features.cert_r42_features import (
 from src.features.cert_r42_graph import compute_cert_past_only_graph_features
 from src.models.cert_explainability import CERTMultiClassExplainer, normalize_multiclass_shap_values
 from src.models.cert_multiclass_model import CERTDualLayerEnsemble, CERTMultiClassXGBoost
+from src.models.isolation_forest_model import IsolationForestThreatDetector
 
 
 def test_event_id_source_namespacing_and_schema_validation() -> None:
@@ -297,7 +298,7 @@ def test_multiclass_xgboost_probabilities_shap_and_protocols() -> None:
 
 
 def test_cert_dashboard_backend_and_streamlit_app_compat() -> None:
-    """Verify CERT Experiment B dashboard context, filtering, raw event lookup, and Streamlit AppTest."""
+    """Verify CERT Experiment B dashboard context, filtering, and CERT-only Streamlit AppTest."""
     cctx = load_cert_dashboard_context("exp1_user_disjoint")
     assert len(cctx.preds_df) > 0
     assert "predicted_scenario_name" in cctx.preds_df.columns
@@ -315,11 +316,52 @@ def test_cert_dashboard_backend_and_streamlit_app_compat() -> None:
     at = AppTest.from_file(str(app_path), default_timeout=60)
     at.run()
     assert not at.exception
-    # Switch sidebar Dataset Pipeline selector to CMU-CERT r4.2
-    at.sidebar.selectbox[0].set_value("CMU-CERT r4.2 (Real 4-Class)").run()
-    assert not at.exception
     assert len(at.tabs) == 3
     assert any("End-of-Day Insider-Threat Detection" in t.value for t in at.title)
+
+
+def test_isolation_forest_normal_fit_and_persistence() -> None:
+    """Verify shared IsolationForestThreatDetector fits normal-only data, scores outliers higher, and persists."""
+    rng = np.random.RandomState(42)
+    X_tr = pd.DataFrame(rng.normal(0.0, 0.5, size=(120, 3)), columns=["f1", "f2", "f3"])
+    y_tr = np.zeros(120, dtype=int)
+    y_tr[:10] = 1
+    X_tr.iloc[:10] = 8.0
+
+    iso = IsolationForestThreatDetector(n_estimators=40, random_state=42)
+    iso.fit(X_tr, y=y_tr)
+    assert iso.fitted_on_normal_only is True
+
+    norm_score = iso.score_samples(pd.DataFrame([[0.0, 0.0, 0.0]], columns=["f1", "f2", "f3"]))[0]
+    out_score = iso.score_samples(pd.DataFrame([[12.0, 12.0, 12.0]], columns=["f1", "f2", "f3"]))[0]
+    assert out_score > norm_score
+
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "iso.joblib"
+        iso.save(p)
+        loaded = IsolationForestThreatDetector.load(p)
+        assert loaded.score_samples(pd.DataFrame([[12.0, 12.0, 12.0]], columns=["f1", "f2", "f3"]))[0] == pytest.approx(out_score)
+
+
+def test_cert_visual_metrics_generated() -> None:
+    """Verify complete visual metric suite exists for Experiment B in reports/cert_r42/figures."""
+    fig_dir = Path("reports/cert_r42/figures")
+    expected = [
+        "exp1_user_disjoint_confusion_matrix.png",
+        "exp1_user_disjoint_per_class_metrics.png",
+        "exp1_user_disjoint_roc_pr_curves.png",
+        "exp1_user_disjoint_precision_at_k.png",
+        "exp2_chronological_confusion_matrix.png",
+        "exp2_chronological_per_class_metrics.png",
+        "exp2_chronological_roc_pr_curves.png",
+        "exp2_chronological_precision_at_k.png",
+        "cert_policy_b_class_distribution.png",
+        "cert_ablation_comparison.png",
+        "cert_threshold_sensitivity.png",
+    ]
+    for fname in expected:
+        fp = fig_dir / fname
+        assert fp.exists() and fp.stat().st_size > 10000, f"Missing/empty visual metric: {fp}"
 
 
 def test_experiment_b_default_model_inference_and_metrics() -> None:

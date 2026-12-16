@@ -85,6 +85,10 @@ Thumbs.db
 # Streamlit local runtime state
 .streamlit/
 
+# Markdown files (exclude all .md files except root README.md)
+*.md
+!/README.md
+
 #interview file
 /docs/interview_notes/
 

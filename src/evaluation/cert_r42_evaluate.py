@@ -44,6 +44,7 @@ from src.features.cert_r42_features import EXPERIMENT_B_EXCLUDED_FEATURES, selec
 from src.models.cert_explainability import CERTMultiClassExplainer
 from src.models.cert_multiclass_model import CERTDualLayerEnsemble, CERTMultiClassXGBoost
 from src.models.isolation_forest_model import IsolationForestThreatDetector
+from src.visualization.cert_plots import generate_all_cert_visual_metrics
 from src.visualization.shap_plots import plot_precision_at_k_curve
 
 
@@ -625,6 +626,8 @@ def run_cert_evaluation(
     }
     with open(feat_doc_path, "w", encoding="utf-8") as f:
         json.dump(feat_doc, f, indent=2)
+
+    generate_all_cert_visual_metrics(processed_dir=proc_path, reports_dir=rep_path)
 
     print(f"\n[+] Exported CERT Experiment B evaluation report -> {rep_path / 'evaluation_report.json'}")
     return full_report
